@@ -430,6 +430,12 @@ background:#fffbeb; border:1px solid #fde68a; border-radius:10px; font-size:13px
 .ev-legend table{margin-top:8px}
 .code{font-family:ui-monospace, Menlo, monospace; letter-spacing:1px; font-weight:700}
 /* 설정 : 테마 고르기 */
+.term-schools{display:flex; flex-wrap:wrap; gap:6px}
+.term-schools span{display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; border:1px solid var(--border); background:#fff; border-radius:999px; padding:5px 6px 5px 12px}
+.term-schools span small{font-weight:500; color:var(--muted)}
+.term-schools span button{border:none; background:#f1f5f9; color:#64748b; border-radius:999px; width:22px; height:22px; cursor:pointer; font-size:12px; line-height:1}
+.term-schools span button:hover{background:#fee2e2; color:#dc2626}
+.term-schools span.nodel{padding-right:12px}
 .themes{display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:10px}
 .theme-opt{border:2px solid var(--border); border-radius:12px; padding:8px; cursor:pointer; background:#fff; font:inherit; text-align:left}
 .theme-opt.active{border-color:var(--primary); box-shadow:0 0 0 3px rgba(var(--primary-rgb),.18)}
@@ -977,6 +983,15 @@ body{padding:12px}
 <div class="hint">학년도는 3월 1일 ~ 다음 해 2월 말일입니다. 바꾸면 진도(학교 목록 · 수업시수 · 공휴일 목록)와 수행평가(평가 기준 · 학생 명단 · 점수)가 그 학년도 자료로 바뀝니다.<br>
 진도 기록과 수행평가(평가 기준 · 점수 · 서명)는 학기마다 따로 입력 · 조회됩니다. 학생 명단은 학년도 단위라 두 학기에 함께 쓰입니다.<br>
 학생 조회 화면은 학생의 확인코드로 학년도를 찾고, 결과가 있는 학기를 골라 볼 수 있어 여기 설정과 상관없이 동작합니다.</div>
+<h3>학교 <span id="setTermLabel" style="font-weight:500"></span></h3>
+<div class="term-schools" id="setTermSchools"></div>
+<div class="flex" style="margin-top:8px">
+<input type="text" id="setNewSchool" placeholder="학교명 (예: 장성중)" style="flex:1 1 180px" onkeydown="if(event.key==='Enter')addTermSchool()"/>
+<button class="btn" onclick="addTermSchool()">학교 추가</button>
+<button class="btn ghost" onclick="copyPrevTermSchools()">지난 학기 학교 불러오기</button>
+</div>
+<div class="hint">위에서 고른 학년도 · 학기에 근무하는 학교입니다. 진도 관리 · 수행평가 · 자리표 · 발표자 · 생기부 · 학교 메모의 학교 목록이 여기서 나옵니다 (학교는 이곳에서만 추가).<br>
+그 학기 자료(진도 · 평가 · 명단 · 생기부)가 이미 있는 학교는 자동으로 들어오고, 자료가 있는 동안은 뺄 수 없습니다.</div>
 <h3>상단 D-day</h3>
 <div class="row">
 <label class="field">문구<input type="text" id="setDdayLabel" placeholder="예: 겨울방학까지"/></label>
@@ -1093,7 +1108,7 @@ body{padding:12px}
 <div id="ttCard" class="card" style="display:none">
 <h2>기초 시간표 일괄 생성</h2>
 <div class="row">
-<label class="field">학교명<input type="text" id="ttSchool" list="schoolList" placeholder="예: 서울초"/></label>
+<label class="field">학교<select id="ttSchool"></select></label>
 <label class="field">시작일<input type="date" id="ttStart"/></label>
 <label class="field">종료일<input type="date" id="ttEnd"/></label>
 <label class="field">중복 처리
@@ -1140,7 +1155,7 @@ body{padding:12px}
 <h2>자료 입력</h2>
 <div class="row">
 <label class="field">날짜<input type="date" id="inDate"/></label>
-<label class="field">학교명<input type="text" id="inSchool" list="schoolList" placeholder="예: 서울초"/></label>
+<label class="field">학교<select id="inSchool"></select></label>
 <label class="field">교시<input type="text" id="inPeriod" placeholder="예: 1, 2, 3..."/></label>
 <label class="field">반<input type="text" id="inClass" placeholder="예: 3-2"/></label>
 </div>
@@ -1164,7 +1179,6 @@ body{padding:12px}
 <h3>등록 목록</h3>
 <div id="holList"></div>
 </div>
-<datalist id="schoolList"></datalist>
 </div>
 <!-- 진도 상세 모달 -->
 <div class="modal-back" id="progModal" onclick="if(event.target===this)closeProgModal()">
@@ -1186,7 +1200,7 @@ body{padding:12px}
 <h3>자료 수정</h3>
 <div class="row">
 <label class="field">날짜<input type="date" id="edDate"/></label>
-<label class="field">학교명<input type="text" id="edSchool" list="schoolList"/></label>
+<label class="field">학교<select id="edSchool"></select></label>
 <label class="field">교시<input type="text" id="edPeriod"/></label>
 <label class="field">반<input type="text" id="edClass"/></label>
 </div>
@@ -1318,13 +1332,38 @@ async function fetchAll(makeQuery){
 let _schools = null;
 async function loadSchoolList(){
   if (_schools) return _schools;
-  const rows = await fetchAll(function(){ return sb.from('records').select('school').eq('school_year', settings.year).eq('semester', settings.semester).order('id'); });
-  const set = {};
-  rows.forEach(function(r){ if (r.school) set[r.school] = true; });
+  // 설정 › 학교에 보이는 목록과 같음 : 등록한 학교 ∪ 이 학기 자료(진도 · 평가 · 명단 · 생기부)의 학교
+  const set = Object.assign({}, await termDataSchools(settings.year, settings.semester));
+  registeredSchools(settings.year, settings.semester).forEach(function(sc){ set[sc] = true; }); // 설정 › 이 학기 학교
   _schools = Object.keys(set).sort();
   return _schools;
 }
 function invalidateSchools(){ _schools = null; }
+
+/* ---------- 학년도 · 학기별 학교 (설정 › 학교, app_settings 'term_schools') ----------
+   { '2026-2': ['장성중', ...] } 처럼 학기마다 등록. 화면의 학교 목록은
+   "등록한 학교 ∪ 그 학기 자료(진도 · 평가 · 명단 · 생기부)에 나오는 학교"입니다. */
+function termSchoolKey(y, sem){ return y + '-' + sem; }
+function registeredSchools(y, sem){ return ((settings.termSchools || {})[termSchoolKey(y, sem)] || []).slice(); }
+function registeredSchoolsOfYear(y){
+const set = {};
+registeredSchools(y, 1).concat(registeredSchools(y, 2)).forEach(function(sc){ set[sc] = true; });
+return Object.keys(set).sort();
+}
+// 그 학년도(sem = 0) 또는 학기의 자료에 나오는 학교 → { 학교: 자료 건수 }
+async function termDataSchools(y, sem){
+const q = function(table, bySem){
+return fetchAll(function(){
+let x = sb.from(table).select('school').eq('school_year', y);
+if (sem && bySem) x = x.eq('semester', sem);
+return x.order('id');
+}).catch(function(){ return []; });
+};
+const res = await Promise.all([q('records', true), q('eval_tasks', true), q('eval_students', false), q('sgb_entries', true)]);
+const cnt = {};
+res.forEach(function(rows){ rows.forEach(function(r){ if (r.school) cnt[r.school] = (cnt[r.school] || 0) + 1; }); });
+return cnt;
+}
 
 /* ---------- 휴일 ---------- */
 async function loadHolidayList(){
@@ -1648,7 +1687,7 @@ const THEMES = [
 { id: 'mono', name: '모노', colors: ['#334155', '#0f172a', '#64748b'] },
 { id: 'flat', name: '단색 (깔끔)', colors: ['#2457d6'], swatch: 'linear-gradient(90deg,#f4f6f9 0 34%,#2457d6 34% 67%,#1f2a44 67%)' }
 ];
-let settings = { year: 0, semester: 0, dday: { date: '2027-01-08', label: '겨울방학까지' }, theme: 'violet', bell: {}, neis: {}, mealDays: {} };
+let settings = { year: 0, semester: 0, dday: { date: '2027-01-08', label: '겨울방학까지' }, theme: 'violet', bell: {}, neis: {}, mealDays: {}, termSchools: {} };
 
 let state = {
 view: 'dash',
@@ -1776,6 +1815,7 @@ else if (r.key === 'theme') settings.theme = r.value || 'violet';
 else if (r.key === 'bell') settings.bell = r.value || {};
 else if (r.key === 'neis_schools') settings.neis = r.value || {};
 else if (r.key === 'meal_days') settings.mealDays = r.value || {};
+else if (r.key === 'term_schools') settings.termSchools = r.value || {};
 });
 }
 async function saveSetting(key, value){
@@ -1793,8 +1833,13 @@ document.getElementById('evYearLabel').textContent = termLabel() + ' ·';
 
 /* 학교 목록 UI 갱신 (state.schools 기준) */
 function applySchools(){
-document.getElementById('schoolList').innerHTML =
-state.schools.map(function(s){ return '<option value="'+esc(s)+'">'; }).join('');
+['ttSchool', 'inSchool', 'edSchool'].forEach(function(id){
+const sel = document.getElementById(id), cur = sel.value;
+const list = state.schools.slice();
+if (cur && list.indexOf(cur) < 0) list.push(cur);
+sel.innerHTML = list.length ? list.map(function(s){ return opt(s); }).join('') : '<option value="">(설정 › 학교에서 추가하세요)</option>';
+if (cur) sel.value = cur;
+});
 const ss = document.getElementById('statSchool');
 if (ss) ss.innerHTML = '<option value="">전체</option>' +
 state.schools.map(function(s){ return '<option value="'+esc(s)+'">'+esc(s)+'</option>'; }).join('');
@@ -1968,11 +2013,14 @@ const edge = function(table, col, asc){ return sb.from(table).select(col).order(
 const res = await Promise.all([
 edge('eval_tasks', 'school_year', true), edge('eval_tasks', 'school_year', false),
 edge('eval_students', 'school_year', true), edge('eval_students', 'school_year', false),
-edge('records', 'date', true), edge('records', 'date', false)
+edge('records', 'date', true), edge('records', 'date', false),
+edge('sgb_entries', 'school_year', true).catch(function(){ return []; }), edge('sgb_entries', 'school_year', false).catch(function(){ return []; })
 ]);
 const found = [];
+res.slice(6).forEach(function(rows){ rows.forEach(function(r){ found.push(Number(r.school_year)); }); });
+Object.keys(settings.termSchools || {}).forEach(function(k){ if ((settings.termSchools[k] || []).length) found.push(Number(k.split('-')[0])); });
 res.slice(0, 4).forEach(function(rows){ rows.forEach(function(r){ found.push(Number(r.school_year)); }); });
-res.slice(4).forEach(function(rows){ rows.forEach(function(r){ found.push(schoolYearOf(r.date)); }); });
+res.slice(4, 6).forEach(function(rows){ rows.forEach(function(r){ found.push(schoolYearOf(r.date)); }); });
 const ok = found.filter(function(y){ return isFinite(y) && y > 0; });
 // 그 사이 학년도를 모두 고를 수 있게
 if (ok.length) for (let y = Math.min.apply(null, ok); y <= Math.max.apply(null, ok); y++) years.push(y);
@@ -1989,6 +2037,7 @@ ySel.innerHTML = list.map(function(y){ return opt(y, y + '학년도'); }).join('
 ySel.value = settings.year;
 });
 document.getElementById('setSemester').value = settings.semester;
+renderTermSchools();
 document.getElementById('setDdayLabel').value = (settings.dday || {}).label || '';
 document.getElementById('setDdayDate').value = (settings.dday || {}).date || '';
 document.getElementById('setThemes').innerHTML = THEMES.map(function(t){
@@ -1999,6 +2048,77 @@ return '<button type="button" class="theme-opt' + (t.id === (settings.theme || '
 renderBellForm();
 renderNeisSettings();
 renderMealDays();
+}
+async function renderTermSchools(){
+const box = document.getElementById('setTermSchools');
+const y = settings.year, sem = settings.semester;
+document.getElementById('setTermLabel').textContent = '· ' + y + '학년도 ' + sem + '학기';
+box.innerHTML = '<span class="nodel muted">불러오는 중...</span>';
+let cnt = {};
+try { cnt = await termDataSchools(y, sem); } catch (e) {}
+if (settings.year !== y || settings.semester !== sem) return;
+const reg = registeredSchools(y, sem);
+const set = {};
+reg.concat(Object.keys(cnt)).forEach(function(sc){ set[sc] = true; });
+const list = Object.keys(set).sort();
+if (!list.length){ box.innerHTML = '<span class="nodel muted">아직 학교가 없습니다. 아래에서 추가하세요.</span>'; return; }
+box.innerHTML = list.map(function(sc){
+const n = cnt[sc] || 0;
+return '<span' + (n ? ' class="nodel"' : '') + ' style="' + schoolStyle(sc) + '">' + esc(sc) +
+(n ? '<small>자료 ' + n + '건</small>' : '<button type="button" title="이 학기 목록에서 빼기" onclick="removeTermSchool(' + esc(JSON.stringify(sc)) + ')">✕</button>') + '</span>';
+}).join('');
+}
+async function saveTermSchools(list){
+const all = Object.assign({}, settings.termSchools || {});
+const k = termSchoolKey(settings.year, settings.semester);
+if (list.length) all[k] = list.slice().sort(); else delete all[k];
+await saveSetting('term_schools', all);
+settings.termSchools = all;
+afterSchoolsChange();
+}
+// 학교 목록이 바뀌면 각 메뉴의 학교 목록을 새로
+function afterSchoolsChange(){
+invalidateSchools();
+ev.schools = [];
+sgb.past.years = []; sgb.past.loadedYear = 0;
+if (!sgb.dirty) sgb.list = []; // 쓰던 문안이 있으면 그대로 둠
+loadSchools();
+renderTermSchools();
+}
+async function addTermSchool(){
+const el = document.getElementById('setNewSchool');
+const name = el.value.trim();
+if (!name){ toast('학교명을 입력하세요', 'err'); return; }
+const reg = registeredSchools(settings.year, settings.semester);
+let curData = {};
+try { curData = await termDataSchools(settings.year, settings.semester); } catch (e) {}
+if (reg.indexOf(name) >= 0 || curData[name]){ toast('이미 있는 학교입니다.', 'err'); return; }
+try { await saveTermSchools(reg.concat([name])); }
+catch (e) { toast(e.message, 'err'); return; }
+el.value = '';
+toast(termLabel() + ' 학교에 ' + name + '을(를) 추가했습니다.', 'ok');
+}
+async function removeTermSchool(name){
+if (!confirm(termLabel() + ' 학교 목록에서 ' + name + '을(를) 뺄까요?')) return;
+try { await saveTermSchools(registeredSchools(settings.year, settings.semester).filter(function(s){ return s !== name; })); }
+catch (e) { toast(e.message, 'err'); }
+}
+// 바로 전 학기(2학기 → 같은 학년도 1학기, 1학기 → 지난 학년도 2학기)의 학교를 이 학기에 등록
+async function copyPrevTermSchools(){
+const py = settings.semester === 2 ? settings.year : settings.year - 1, ps = settings.semester === 2 ? 1 : 2;
+let cnt = {};
+try { cnt = await termDataSchools(py, ps); } catch (e) {}
+const prev = {};
+registeredSchools(py, ps).concat(Object.keys(cnt)).forEach(function(sc){ prev[sc] = true; });
+const reg = registeredSchools(settings.year, settings.semester);
+let curData = {};
+try { curData = await termDataSchools(settings.year, settings.semester); } catch (e) {}
+const add = Object.keys(prev).filter(function(sc){ return reg.indexOf(sc) < 0 && !curData[sc]; });
+if (!add.length){ toast(Object.keys(prev).length ? '지난 학기 학교가 이미 모두 있습니다.' : py + '학년도 ' + ps + '학기에 등록된 학교가 없습니다.', 'err'); return; }
+if (!confirm(py + '학년도 ' + ps + '학기 학교 ' + add.length + '곳(' + add.join(', ') + ')을 ' + termLabel() + '에 추가할까요?')) return;
+try { await saveTermSchools(reg.concat(add)); }
+catch (e) { toast(e.message, 'err'); return; }
+toast(add.length + '개 학교를 불러왔습니다.', 'ok');
 }
 async function changeYear(){
 const sel = document.getElementById('setYear');
@@ -2025,10 +2145,12 @@ closeTaskEditor();
 ev.schools = []; ev.school = '';
 seat.school = ''; seat.cls = ''; seat.selId = null; seat.edit = null;
 pick.school = ''; pick.cls = '';
-if (!sgb.dirty){ sgb.year = 0; sgb.selId = null; sgb.draft = null; }
+if (!sgb.dirty){ sgb.year = 0; sgb.selId = null; sgb.draft = null; sgb.list = []; }
+sgb.past.years = []; sgb.past.loadedYear = 0;
 state.date = termDefaultDate();
 setStatRange();
 loadSchools();
+if (state.view === 'settings') renderTermSchools();
 toast(termLabel() + ' 자료로 바꿨습니다.', 'ok');
 }
 async function saveDday(){
@@ -2369,7 +2491,9 @@ const r = findRecordByRow(row);
 if (!r){ toast('자료를 찾지 못했습니다.','err'); return; }
 state.editingRow = row;
 document.getElementById('edDate').value = r.date;
-document.getElementById('edSchool').value = r.school || '';
+const edS = document.getElementById('edSchool');
+if (r.school && !Array.prototype.some.call(edS.options, function(o){ return o.value === r.school; })) edS.insertAdjacentHTML('beforeend', opt(r.school));
+edS.value = r.school || '';
 document.getElementById('edPeriod').value = r.period || '';
 document.getElementById('edClass').value = r.cls || '';
 document.getElementById('edProgress').value= r.progress || '';
@@ -2707,21 +2831,12 @@ applyEvalSchools();
 function applyEvalSchools(){
 if (ev.school && ev.schools.indexOf(ev.school) < 0){ ev.schools.push(ev.school); ev.schools.sort(); }
 const sel = document.getElementById('evSchool');
-sel.innerHTML = (ev.schools.length ? '' : '<option value="">(학교 없음)</option>') +
-ev.schools.map(function(s){ return opt(s); }).join('') +
-'<option value="__new">＋ 다른 학교 입력…</option>';
+sel.innerHTML = (ev.schools.length ? '' : '<option value="">(설정 › 학교에서 추가하세요)</option>') +
+ev.schools.map(function(s){ return opt(s); }).join('');
 sel.value = ev.school;
 }
 function changeEvalSchool(){
-const sel = document.getElementById('evSchool');
-if (sel.value === '__new'){
-const name = (prompt('학교명을 입력하세요') || '').trim();
-if (!name){ sel.value = ev.school; return; }
-ev.school = name;
-applyEvalSchools();
-} else {
-ev.school = sel.value;
-}
+ev.school = document.getElementById('evSchool').value;
 try { localStorage.setItem('evSchool', ev.school); } catch (e) {}
 closeTaskEditor();
 reload();
@@ -6022,7 +6137,7 @@ return '<div class="meal-day' + (d.ds === state.today ? ' today' : '') + '">' + 
 }
 
 /* ----- 학교 메모 (school_memos) -----
-   기본 : 오늘 근무학교의 메모. 다른 학교는 목록에서 골라 보거나 새로 입력 */
+   기본 : 오늘 근무학교의 메모. 다른 학교는 목록에서 골라 봄 (학교 추가는 설정 › 학교) */
 const memo = { list: null, school: '', editing: 0, todaySchools: [] };
 async function dashLoadMemos(){
 try {
@@ -6073,11 +6188,11 @@ const others = memoAllSchools();
 memo.others = others;
 document.getElementById('memoOther').innerHTML = '<option value="">다른 학교 보기…</option>' +
 others.map(function(sc, i){ return '<option value="' + i + '">' + esc(sc) + (memoCount(sc) ? ' (' + memoCount(sc) + ')' : '') + '</option>'; }).join('') +
-'<option value="__new">＋ 새 학교 입력…</option>';
+'';
 document.getElementById('memoHint').textContent = today.length ? (today.indexOf(memo.school) >= 0 ? '오늘 근무학교 메모' : '') : '오늘은 근무학교가 없습니다';
 const box = document.getElementById('memoList');
 if (!memo.school){
-box.innerHTML = dashMsg('학교가 없습니다. "다른 학교 보기 › 새 학교 입력"으로 학교를 정하세요.');
+box.innerHTML = dashMsg('학교가 없습니다. 설정 › 학교에서 이 학기 학교를 추가하세요.');
 return;
 }
 const items = (memo.list || []).filter(function(m){ return m.school === memo.school; });
@@ -6104,11 +6219,6 @@ function memoPickOther(v){
 const sel = document.getElementById('memoOther');
 sel.value = '';
 if (v === '') return;
-if (v === '__new'){
-const name = (prompt('메모를 남길 학교 이름을 입력하세요') || '').trim();
-if (name) memoSetSchool(name);
-return;
-}
 memoSetSchool(memo.others[Number(v)]);
 }
 async function addMemo(){
@@ -6236,7 +6346,7 @@ list: [], roster: [],        // 지금 학년도 · 학교의 기록 / 학생 �
 selId: null, draft: null, dirty: false,
 panel: '',                   // '' | 'roster' | 'manual' | 'paste'
 filter: { cls: '', area: '', q: '' },
-past: { year: 0, years: [], loadedYear: 0, list: [], school: '', area: '', status: '', q: '', open: {} }
+past: { year: 0, years: [], loadedYear: 0, list: [], schools: [], school: '', area: '', status: '', q: '', open: {} }
 };
 function sgbArea(k){
 for (let i = 0; i < SGB_AREAS.length; i++) if (SGB_AREAS[i].k === k) return SGB_AREAS[i];
@@ -6269,16 +6379,15 @@ return /sgb_entries/.test(e.message)
 function sgbLeave(){
 return !sgb.dirty || confirm('저장하지 않은 기재 문안이 있습니다. 버리고 넘어갈까요?');
 }
-// 고를 수 있는 학년도 : 기록이 있는 학년도 + 작년 ~ 내년
-async function sgbYears(){
-const cur = settings.year || schoolYearOf(state.today);
-const ys = {}; ys[cur - 1] = ys[cur] = ys[cur + 1] = true;
-try {
-const edge = function(asc){ return sb.from('sgb_entries').select('school_year').order('school_year', { ascending: asc }).limit(1).then(must); };
-const res = await Promise.all([edge(true), edge(false)]);
-if (res[0].length && res[1].length) for (let y = res[0][0].school_year; y <= res[1][0].school_year; y++) ys[y] = true;
-} catch (e) {}
-return Object.keys(ys).map(Number).sort(function(a, b){ return b - a; });
+// 고를 수 있는 학년도 : 설정과 같음 (자료 · 등록한 학교가 있는 학년도 + 작년 ~ 내년)
+async function sgbYears(){ return settingYears(); }
+// 그 학년도의 학교 : 설정 › 학교(1 · 2학기) ∪ 그 학년도 자료(진도 · 평가 · 명단 · 생기부)에 나오는 학교
+async function sgbYearSchools(y){
+const set = {};
+registeredSchoolsOfYear(y).forEach(function(sc){ set[sc] = true; });
+const cnt = await termDataSchools(y, 0);
+Object.keys(cnt).forEach(function(sc){ set[sc] = true; });
+return Object.keys(set).sort();
 }
 
 /* ---------- [대상자 입력] ---------- */
@@ -6289,20 +6398,16 @@ const box = document.getElementById('sgbBody');
 box.innerHTML = '<div class="skeleton"><span class="spinner"></span>불러오는 중...</div>';
 try {
 const res = await Promise.all([
-ev.schools.length ? Promise.resolve() : loadEvalSchools(),
-fetchAll(function(){ return sb.from('sgb_entries').select('school').eq('school_year', sgb.year).order('id'); }),
+sgbYearSchools(sgb.year),
 sgb.past.years.length ? Promise.resolve(sgb.past.years) : sgbYears()
 ]);
-sgb.past.years = res[2];
-const set = {};
-ev.schools.concat(res[1].map(function(r){ return r.school; })).forEach(function(s){ if (s) set[s] = true; });
-if (!sgb.school){
+sgb.past.years = res[1];
+sgb.schools = res[0];
+if (sgb.schools.indexOf(sgb.school) < 0){
 let saved = '';
 try { saved = localStorage.getItem('sgbSchool') || ''; } catch (e) {}
-sgb.school = set[saved] ? saved : (ev.school || Object.keys(set).sort()[0] || '');
+sgb.school = sgb.schools.indexOf(saved) >= 0 ? saved : (sgb.schools.indexOf(ev.school) >= 0 ? ev.school : sgb.schools[0] || '');
 }
-if (sgb.school) set[sgb.school] = true;
-sgb.schools = Object.keys(set).sort();
 await loadSgbData();
 } catch (e) {
 box.innerHTML = '<div class="empty"><div class="big">불러오기 실패</div><div>' + sgbNoTable(e) + '</div></div>';
@@ -6339,11 +6444,7 @@ loadSgb();
 function sgbPickSchool(){
 const sel = document.getElementById('sgbSchool');
 if (!sgbLeave()){ sel.value = sgb.school; return; }
-let s = sel.value;
-if (s === '__new'){
-s = (prompt('학교명을 입력하세요') || '').trim();
-if (!s){ sel.value = sgb.school; return; }
-}
+const s = sel.value;
 sgb.school = s;
 try { localStorage.setItem('sgbSchool', s); } catch (e) {}
 sgb.selId = null; sgb.draft = null; sgb.dirty = false; sgb.panel = '';
@@ -6357,15 +6458,16 @@ const years = sgb.past.years.slice();
 if (years.indexOf(sgb.year) < 0){ years.push(sgb.year); years.sort(function(a, b){ return b - a; }); }
 ySel.innerHTML = years.map(function(y){ return opt(y, y + '학년도'); }).join('');
 ySel.value = sgb.year;
-sSel.innerHTML = (sgb.schools.length ? '' : '<option value="">(학교 없음)</option>') +
-sgb.schools.map(function(s){ return opt(s); }).join('') + '<option value="__new">＋ 다른 학교 입력…</option>';
+sSel.innerHTML = sgb.schools.length ? sgb.schools.map(function(s){ return opt(s); }).join('') : '<option value="">(학교 없음)</option>';
 sSel.value = sgb.school;
 renderSgbBody();
 }
 function renderSgbBody(){
 const box = document.getElementById('sgbBody');
 if (!sgb.school){
-box.innerHTML = '<div class="empty"><div class="big">학교를 먼저 고르세요</div><div>위의 학교 목록에서 "＋ 다른 학교 입력…"으로 새 학교를 만들 수 있어요.</div></div>';
+box.innerHTML = '<div class="empty"><div class="big">' + esc(sgb.year) + '학년도에 등록된 학교가 없습니다</div>' +
+'<div>설정에서 학년도를 ' + esc(sgb.year) + '로 고르고 [학교]에 그해 근무한 학교를 추가하면 여기에 나옵니다.</div>' +
+'<div style="margin-top:10px"><button class="btn sm" onclick="goMode(\'set\')">설정으로 ›</button></div></div>';
 return;
 }
 const classes = {};
@@ -6551,7 +6653,6 @@ try {
 const added = must(await sb.from('sgb_entries').insert(ins).select('*'));
 sgb.list = sgb.list.concat(added).sort(sgbSort);
 sgb.past.loadedYear = 0;
-if (sgb.schools.indexOf(sgb.school) < 0) sgb.schools.push(sgb.school);
 if (!sgb.dirty && added.length){ sgb.selId = added[0].id; sgb.draft = Object.assign({}, added[0]); }
 toast(added.length + '건 추가했습니다' + (skipped ? ' (이미 있는 ' + skipped + '명 제외)' : '') + '.', 'ok');
 return true;
@@ -6707,8 +6808,13 @@ if (!P.year) P.year = (settings.year || schoolYearOf(state.today)) - 1; // 기�
 if (P.loadedYear !== P.year){
 box.innerHTML = '<div class="skeleton"><span class="spinner"></span>' + P.year + '학년도 기록을 불러오는 중...</div>';
 const y = P.year;
-const rows = await fetchAll(function(){ return sb.from('sgb_entries').select('*').eq('school_year', y).order('id'); });
+const both = await Promise.all([
+fetchAll(function(){ return sb.from('sgb_entries').select('*').eq('school_year', y).order('id'); }),
+sgbYearSchools(y)
+]);
+const rows = both[0];
 if (P.year !== y) return;
+P.schools = both[1];
 P.list = rows.sort(function(a, b){ return String(a.school).localeCompare(String(b.school), 'ko') || sgbSort(a, b); });
 P.loadedYear = y; P.open = {};
 }
@@ -6749,28 +6855,31 @@ const s = bySchool[e.school] = bySchool[e.school] || { n: 0, done: 0, people: {}
 s.n++; if (e.status === 'done') s.done++;
 s.people[e.class_name + '|' + e.number + '|' + e.name] = true;
 });
-const schools = Object.keys(bySchool).sort();
-if (P.school && !bySchool[P.school]) P.school = '';
+const sset = {};
+(P.schools || []).concat(Object.keys(bySchool)).forEach(function(sc){ sset[sc] = true; });
+const schools = Object.keys(sset).sort();
+if (P.school && !sset[P.school]) P.school = '';
 document.getElementById('sgbPastSchool').innerHTML = '<option value="">전체 (' + schools.length + '개 학교)</option>' +
 schools.map(function(s){ return '<option value="' + esc(s) + '"' + (s === P.school ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('');
 document.getElementById('sgbPastArea').innerHTML = sgbAreaOpts(P.area, true);
 document.getElementById('sgbPastStatus').value = P.status;
 const box = document.getElementById('sgbPastBody');
-if (!P.list.length){
-box.innerHTML = '<div class="empty"><div class="big">' + P.year + '학년도 생기부 기록이 없습니다</div>' +
-'<div>[대상자 입력] 탭에서 학년도를 ' + P.year + '로 바꾸고 "붙여넣어 일괄 추가"로 그해 자료를 옮겨 둘 수 있어요.</div></div>';
+if (!schools.length){
+box.innerHTML = '<div class="empty"><div class="big">' + P.year + '학년도에 등록된 학교 · 기록이 없습니다</div>' +
+'<div>설정에서 학년도를 ' + P.year + '로 고르고 [학교]에 그해 학교를 추가한 뒤, [대상자 입력] 탭에서 그해 자료를 넣어 주세요.</div></div>';
 return;
 }
 const list = sgbPastVisible();
 const cards = '<div class="sgb-schools">' +
 '<button type="button" class="' + (P.school ? '' : 'active') + '" onclick="sgbPastSet(\'school\', \'\')"><b>전체</b><div>' + P.list.length + '건</div></button>' +
 schools.map(function(s){
-const v = bySchool[s];
+const v = bySchool[s] || { n: 0, done: 0, people: {} };
 return '<button type="button" class="' + (P.school === s ? 'active' : '') + '" onclick="sgbPastSet(\'school\', ' + esc(JSON.stringify(s)) + ')">' + chip(s) +
 '<div>학생 ' + Object.keys(v.people).length + '명 · ' + v.n + '건 · 완료 ' + v.done + '</div></button>';
 }).join('') + '</div>';
 if (!list.length){
-box.innerHTML = cards + '<div class="empty">조건에 맞는 기록이 없습니다.</div>';
+box.innerHTML = cards + '<div class="empty">' + (P.list.length ? '조건에 맞는 기록이 없습니다.' :
+P.year + '학년도 생기부 기록이 아직 없습니다. [대상자 입력] 탭에서 학년도를 ' + P.year + '로 바꾸고 "붙여넣어 일괄 추가"로 그해 자료를 옮겨 둘 수 있어요.') + '</div>';
 return;
 }
 box.innerHTML = cards +
