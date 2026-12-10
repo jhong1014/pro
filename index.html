@@ -666,6 +666,69 @@ button.seat{cursor:pointer}
 .pm-sug > b{display:block; font-size:13px; color:var(--primary-ink); margin-bottom:6px}
 .pm-mat-btns, .pm-pick{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
 .pm-pick select{flex:1 1 180px; min-width:0}
+/* 생기부 */
+.sgb-sum{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px}
+.sgb-sum span{font-size:13px; background:#f1f5f9; border:1px solid var(--border); border-radius:999px; padding:4px 11px}
+.sgb-sum span b{color:var(--fg)}
+.sgb-sum span.over{background:#fff1f2; border-color:#fecdd3; color:#9f1239}
+.sgb-bar{display:flex; justify-content:space-between; align-items:flex-end; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+.sgb-bar .flex{align-items:flex-end}
+.sgb-bar input[type=text]{width:150px}
+.sgb-panel{border:1px dashed var(--border-strong); background:#fafbff; border-radius:12px; padding:12px; margin-bottom:12px}
+.sgb-panel h3{margin:0 0 8px; color:var(--fg)}
+.sgb-panel textarea{width:100%; box-sizing:border-box; font-family:ui-monospace,Consolas,monospace; font-size:13px}
+.sgb-roster{display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); gap:10px; margin:10px 0; max-height:320px; overflow:auto}
+.sgb-cls{border:1px solid var(--border); border-radius:10px; background:#fff; padding:8px 10px}
+.sgb-cls-head{display:flex; justify-content:space-between; align-items:center; font-weight:700; font-size:13px; margin-bottom:4px}
+.sgb-cls-head button{font:inherit; font-size:11px; border:1px solid var(--border); background:#fff; border-radius:999px; padding:2px 8px; cursor:pointer; color:#475569}
+.sgb-cls label{display:flex; align-items:center; gap:6px; font-size:13px; padding:2px 0; cursor:pointer}
+.sgb-cls label.has{color:var(--muted)}
+.sgb-cls label small{margin-left:auto; font-size:11px}
+.sgb-wrap{display:grid; grid-template-columns:minmax(260px,380px) minmax(0,1fr); gap:16px; align-items:start}
+.sgb-list{border:1px solid var(--border); border-radius:12px; padding:6px; max-height:640px; overflow:auto}
+.sgb-item{display:grid; grid-template-columns:52px minmax(0,1fr) auto; grid-template-rows:auto auto; column-gap:8px; width:100%; text-align:left; font:inherit; color:var(--fg); border:1px solid transparent; background:#fff; border-radius:10px; padding:7px 9px; cursor:pointer}
+.sgb-item + .sgb-item{margin-top:2px}
+.sgb-item:hover{background:#f8fafc}
+.sgb-item.active{border-color:var(--primary); background:var(--primary-soft)}
+.sgb-item .no{grid-row:1 / 3; align-self:center; font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums}
+.sgb-item b{font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.sgb-item .tag{grid-column:2; font-size:12px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.sgb-item .st{grid-row:1 / 3; grid-column:3; align-self:center; display:flex; flex-direction:column; align-items:flex-end; gap:3px}
+.sgb-bytes{font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap}
+.sgb-bytes.over{color:#be123c; font-weight:700}
+.sgb-ed{border:1px solid var(--border); border-radius:12px; padding:14px}
+.sgb-ed-head{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+.sgb-ed-head b{font-size:17px}
+.sgb-ed .row{grid-template-columns:repeat(auto-fit, minmax(110px,1fr)); margin-bottom:10px}
+.sgb-ed label.field.wide{display:flex; margin-bottom:10px}
+.sgb-ed textarea{width:100%; box-sizing:border-box; resize:vertical; line-height:1.6}
+.sgb-meter{display:flex; align-items:center; gap:10px; margin:-4px 0 10px}
+.sgb-meter .pbar{flex:1; margin:0}
+.sgb-meter .pbar.over i{background:#e11d48}
+.sgb-meter span{font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap}
+.sgb-meter span.over{color:#be123c; font-weight:700}
+.sgb-ed-foot{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap}
+.sgb-schools{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px}
+.sgb-schools button{font:inherit; text-align:left; border:1px solid var(--border); background:#fff; border-radius:12px; padding:8px 12px; cursor:pointer; min-width:140px}
+.sgb-schools button.active{border:2px solid var(--primary); background:var(--primary-soft); padding:7px 11px}
+.sgb-schools button div{font-size:12px; color:var(--muted); margin-top:4px}
+.sgb-table td{font-size:13px}
+.sgb-table td.nw{white-space:nowrap}
+.sgb-clip{cursor:pointer; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.55; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; min-width:240px}
+.sgb-clip.open{display:block; -webkit-line-clamp:unset}
+.sgb-clip .m{display:block; margin-top:6px; padding:6px 8px; border-radius:8px; background:#f8fafc; color:var(--muted); font-size:12px}
+.sgb-table .acts{display:flex; gap:4px; flex-direction:column}
+.sgb-table .acts .btn, .sgb-table th{white-space:nowrap}
+#sgbPastCard .lib-filter{align-items:flex-end}
+#sgbPastCard .lib-filter input{flex:none; width:100%; box-sizing:border-box}
+@media (max-width: 780px){
+.sgb-wrap{grid-template-columns:1fr}
+.sgb-list{max-height:300px}
+.sgb-table thead{display:none}
+.sgb-table tr{display:block; border-bottom:1px solid var(--border)}
+.sgb-table td{display:inline-block; border:none; padding:6px 8px}
+.sgb-table td.txt{display:block}
+}
 @media (max-width: 780px){
 .pick-wrap{grid-template-columns:1fr}
 .lib-row{grid-template-columns:70px minmax(0,1fr)}
@@ -732,6 +795,7 @@ body{padding:12px}
 <div class="mode" data-mode="eval">수행평가</div>
 <div class="mode" data-mode="seat">자리표</div>
 <div class="mode" data-mode="pick">발표자</div>
+<div class="mode" data-mode="sgb">생기부</div>
 <div class="mode" data-mode="set">설정</div>
 </div>
 <div class="tabs" data-mode="dash" style="display:none">
@@ -759,6 +823,10 @@ body{padding:12px}
 </div>
 <div class="tabs" data-mode="pick" style="display:none">
 <div class="tab" data-view="pick">발표자</div>
+</div>
+<div class="tabs" data-mode="sgb" style="display:none">
+<div class="tab active" data-view="sgb">대상자 입력</div>
+<div class="tab" data-view="sgbpast">지난 학년도 조회</div>
 </div>
 <div class="tabs" data-mode="set" style="display:none">
 <div class="tab" data-view="settings">설정</div>
@@ -866,6 +934,37 @@ body{padding:12px}
 </div>
 <div id="libBody"></div>
 <div class="hint">"사용한 반"은 일 · 주 화면에서 수업 칸을 눌러 자료를 붙이면 자동으로 채워집니다 (보고 있는 학년도 기준). 파일은 올리지 않고 링크 주소만 저장합니다.</div>
+</div>
+<!-- 생기부 : 대상자 입력 -->
+<div id="sgbCard" class="card" style="display:none">
+<div class="seat-top">
+<h2 style="margin:0">생기부 대상자 입력</h2>
+<div class="flex">
+<label class="field">학년도<select id="sgbYear" onchange="sgbPickYear()"></select></label>
+<label class="field">학교<select id="sgbSchool" onchange="sgbPickSchool()"></select></label>
+</div>
+</div>
+<div id="sgbBody"></div>
+<div class="hint">바이트는 나이스 기준(한글 3 · 영문 · 숫자 · 공백 1 · 줄바꿈 2)으로 셉니다. 활동 메모는 참고용이라 기재 문안 바이트에 넣지 않습니다. 기재 문안을 고치다가 Ctrl+S를 누르면 바로 저장됩니다.</div>
+</div>
+<!-- 생기부 : 지난 학년도 조회 -->
+<div id="sgbPastCard" class="card" style="display:none">
+<div class="seat-top">
+<h2 style="margin:0">지난 학년도 생기부 조회</h2>
+<div class="flex">
+<button class="btn ghost sm" onclick="sgbPastCsv()">엑셀(CSV) 내려받기</button>
+<button class="btn ghost sm" onclick="sgbPastPrint()">인쇄</button>
+</div>
+</div>
+<div class="lib-filter">
+<label class="field">학년도<select id="sgbPastYear" onchange="sgbPastPickYear()"></select></label>
+<label class="field">학교<select id="sgbPastSchool" onchange="sgbPastSet('school', this.value)"></select></label>
+<label class="field">영역<select id="sgbPastArea" onchange="sgbPastSet('area', this.value)"></select></label>
+<label class="field">상태<select id="sgbPastStatus" onchange="sgbPastSet('status', this.value)"><option value="">전체</option><option value="done">완료</option><option value="draft">작성 중</option></select></label>
+<label class="field" style="flex:1 1 220px">검색<input type="text" id="sgbPastQ" placeholder="이름 · 반 · 과목 · 문안 내용" oninput="sgbPastSet('q', this.value)"/></label>
+</div>
+<div id="sgbPastBody"></div>
+<div class="hint">학년도를 고르면 그 학년도의 모든 학교 기록을 한 번에 불러옵니다. 문안을 누르면 펼쳐지고, 내려받기 · 인쇄는 지금 걸러진 목록 기준입니다.</div>
 </div>
 <!-- 설정 -->
 <div id="setCard" class="card" style="display:none">
@@ -1558,7 +1657,7 @@ today: '',
 schools: [],
 currentRecords: [],
 editingRow: null,
-modeView: { dash: 'dash', prog: 'day', eval: 'etask', seat: 'seat', pick: 'pick', set: 'settings' }
+modeView: { dash: 'dash', prog: 'day', eval: 'etask', seat: 'seat', pick: 'pick', sgb: 'sgb', set: 'settings' }
 };
 
 /* [성능] 뷰별 응답 캐시 (같은 날짜를 다시 볼 때 서버 왕복 생략)
@@ -1798,6 +1897,8 @@ document.getElementById('setCard').style.display = (v==='settings') ? '' : 'none
 document.getElementById('seatCard').style.display = (v==='seat') ? '' : 'none';
 document.getElementById('pickCard').style.display = (v==='pick') ? '' : 'none';
 document.getElementById('libCard').style.display = (v==='lib') ? '' : 'none';
+document.getElementById('sgbCard').style.display = (v==='sgb') ? '' : 'none';
+document.getElementById('sgbPastCard').style.display = (v==='sgbpast') ? '' : 'none';
 // Todo는 일 뷰에서만
 document.getElementById('todoCard').style.display = (v==='day') ? '' : 'none';
 }
@@ -1845,6 +1946,8 @@ else if (['etask','escore','esum','esign','estu'].indexOf(v)>=0) loadEval();
 else if (v==='seat') loadSeat();
 else if (v==='pick') loadPick();
 else if (v==='lib') loadLib();
+else if (v==='sgb') loadSgb();
+else if (v==='sgbpast') loadSgbPast();
 else if (v==='settings') renderSettings();
 }
 
@@ -1922,6 +2025,7 @@ closeTaskEditor();
 ev.schools = []; ev.school = '';
 seat.school = ''; seat.cls = ''; seat.selId = null; seat.edit = null;
 pick.school = ''; pick.cls = '';
+if (!sgb.dirty){ sgb.year = 0; sgb.selId = null; sgb.draft = null; }
 state.date = termDefaultDate();
 setStatRange();
 loadSchools();
@@ -6109,6 +6213,641 @@ if (ev.schools.length) applyEvalSchools();
 if (task) state.scoreTask = task.id;
 state.modeView.eval = 'escore';
 goMode('eval');
+}
+
+/* =========================================================
+   생기부 (sgb_entries 테이블, [생기부] 메뉴)
+   - [대상자 입력] : 학년도 · 학교를 골라 대상자를 등록하고 영역 · 과목별 기재 문안을 씀
+     · 명단에서 고르기 = 수행평가 › 학생 명단(eval_students)에서 체크
+     · 직접 추가 / 붙여넣어 일괄 추가 (엑셀에서 "반 · 번호 · 이름 · 문안" 열을 복사해 붙여넣기)
+   - [지난 학년도 조회] : 고른 학년도(기본 = 작년)의 모든 학교 기록을 한꺼번에 보고, 걸러서 내려받기 · 인쇄
+========================================================= */
+const SGB_AREAS = [
+{ k: '세특',   label: '교과 세특',          max: 1500 },
+{ k: '개세특', label: '개인별 세특',        max: 1500 },
+{ k: '자율',   label: '자율활동',           max: 1500 },
+{ k: '동아리', label: '동아리활동',         max: 1500 },
+{ k: '진로',   label: '진로활동',           max: 2100 },
+{ k: '행특',   label: '행동특성 및 종합의견', max: 1500 }
+];
+const sgb = {
+year: 0, school: '', schools: [],
+list: [], roster: [],        // 지금 학년도 · 학교의 기록 / 학생 명단
+selId: null, draft: null, dirty: false,
+panel: '',                   // '' | 'roster' | 'manual' | 'paste'
+filter: { cls: '', area: '', q: '' },
+past: { year: 0, years: [], loadedYear: 0, list: [], school: '', area: '', status: '', q: '', open: {} }
+};
+function sgbArea(k){
+for (let i = 0; i < SGB_AREAS.length; i++) if (SGB_AREAS[i].k === k) return SGB_AREAS[i];
+return { k: k, label: k || '기타', max: 1500 };
+}
+// 나이스 기준 바이트 : 한글 등 3, 영문 · 숫자 · 공백 1, 줄바꿈 2
+function sgbBytes(s){
+let n = 0;
+for (const ch of String(s || '').replace(/\r/g, '')) n += ch === '\n' ? 2 : (ch.charCodeAt(0) < 128 ? 1 : 3);
+return n;
+}
+function sgbNum(n){ return Number(n || 0).toLocaleString('ko-KR'); }
+function sgbSort(a, b){
+return byClassName(a.class_name || '', b.class_name || '') || ((a.number || 0) - (b.number || 0)) ||
+String(a.name).localeCompare(String(b.name), 'ko') || String(a.area).localeCompare(String(b.area), 'ko') || (a.id - b.id);
+}
+function sgbWho(e){
+return (e.class_name ? e.class_name + ' ' : '') + (e.number ? e.number + '번 ' : '') + e.name;
+}
+function sgbTag(e){ return sgbArea(e.area).label + (e.subject ? ' · ' + e.subject : ''); }
+function sgbAreaOpts(sel, withAll){
+return (withAll ? '<option value="">전체</option>' : '') +
+SGB_AREAS.map(function(a){ return '<option value="' + a.k + '"' + (a.k === sel ? ' selected' : '') + '>' + esc(a.label) + '</option>'; }).join('');
+}
+function sgbNoTable(e){
+return /sgb_entries/.test(e.message)
+? '생기부 저장 공간(sgb_entries 테이블)이 아직 DB에 없습니다. 마이그레이션이 적용된 뒤 다시 열어 주세요.'
+: esc(e.message);
+}
+function sgbLeave(){
+return !sgb.dirty || confirm('저장하지 않은 기재 문안이 있습니다. 버리고 넘어갈까요?');
+}
+// 고를 수 있는 학년도 : 기록이 있는 학년도 + 작년 ~ 내년
+async function sgbYears(){
+const cur = settings.year || schoolYearOf(state.today);
+const ys = {}; ys[cur - 1] = ys[cur] = ys[cur + 1] = true;
+try {
+const edge = function(asc){ return sb.from('sgb_entries').select('school_year').order('school_year', { ascending: asc }).limit(1).then(must); };
+const res = await Promise.all([edge(true), edge(false)]);
+if (res[0].length && res[1].length) for (let y = res[0][0].school_year; y <= res[1][0].school_year; y++) ys[y] = true;
+} catch (e) {}
+return Object.keys(ys).map(Number).sort(function(a, b){ return b - a; });
+}
+
+/* ---------- [대상자 입력] ---------- */
+async function loadSgb(){
+if (sgb.dirty && sgb.list.length){ renderSgb(); return; } // 다른 탭에 다녀와도 쓰던 문안 유지
+if (!sgb.year) sgb.year = settings.year;
+const box = document.getElementById('sgbBody');
+box.innerHTML = '<div class="skeleton"><span class="spinner"></span>불러오는 중...</div>';
+try {
+const res = await Promise.all([
+ev.schools.length ? Promise.resolve() : loadEvalSchools(),
+fetchAll(function(){ return sb.from('sgb_entries').select('school').eq('school_year', sgb.year).order('id'); }),
+sgb.past.years.length ? Promise.resolve(sgb.past.years) : sgbYears()
+]);
+sgb.past.years = res[2];
+const set = {};
+ev.schools.concat(res[1].map(function(r){ return r.school; })).forEach(function(s){ if (s) set[s] = true; });
+if (!sgb.school){
+let saved = '';
+try { saved = localStorage.getItem('sgbSchool') || ''; } catch (e) {}
+sgb.school = set[saved] ? saved : (ev.school || Object.keys(set).sort()[0] || '');
+}
+if (sgb.school) set[sgb.school] = true;
+sgb.schools = Object.keys(set).sort();
+await loadSgbData();
+} catch (e) {
+box.innerHTML = '<div class="empty"><div class="big">불러오기 실패</div><div>' + sgbNoTable(e) + '</div></div>';
+return;
+}
+if (state.view !== 'sgb') return;
+renderSgb();
+}
+async function loadSgbData(){
+sgb.list = []; sgb.roster = [];
+if (!sgb.school) return;
+const y = sgb.year, s = sgb.school;
+const res = await Promise.all([
+fetchAll(function(){ return sb.from('sgb_entries').select('*').eq('school_year', y).eq('school', s).order('id'); }),
+fetchAll(function(){ return sb.from('eval_students').select('id,class_name,number,name').eq('school_year', y).eq('school', s).order('id'); })
+]);
+sgb.list = res[0].sort(sgbSort);
+sgb.roster = res[1].sort(sgbSort);
+const cur = sgbFind(sgb.selId);
+if (!cur){ sgb.selId = null; sgb.draft = null; sgb.dirty = false; }
+else if (!sgb.dirty) sgb.draft = Object.assign({}, cur);
+}
+function sgbFind(id){
+for (let i = 0; i < sgb.list.length; i++) if (sgb.list[i].id === id) return sgb.list[i];
+return null;
+}
+function sgbPickYear(){
+const sel = document.getElementById('sgbYear');
+if (!sgbLeave()){ sel.value = sgb.year; return; }
+sgb.year = Number(sel.value);
+sgb.selId = null; sgb.draft = null; sgb.dirty = false; sgb.panel = '';
+loadSgb();
+}
+function sgbPickSchool(){
+const sel = document.getElementById('sgbSchool');
+if (!sgbLeave()){ sel.value = sgb.school; return; }
+let s = sel.value;
+if (s === '__new'){
+s = (prompt('학교명을 입력하세요') || '').trim();
+if (!s){ sel.value = sgb.school; return; }
+}
+sgb.school = s;
+try { localStorage.setItem('sgbSchool', s); } catch (e) {}
+sgb.selId = null; sgb.draft = null; sgb.dirty = false; sgb.panel = '';
+sgb.filter.cls = '';
+loadSgb();
+}
+
+function renderSgb(){
+const ySel = document.getElementById('sgbYear'), sSel = document.getElementById('sgbSchool');
+const years = sgb.past.years.slice();
+if (years.indexOf(sgb.year) < 0){ years.push(sgb.year); years.sort(function(a, b){ return b - a; }); }
+ySel.innerHTML = years.map(function(y){ return opt(y, y + '학년도'); }).join('');
+ySel.value = sgb.year;
+sSel.innerHTML = (sgb.schools.length ? '' : '<option value="">(학교 없음)</option>') +
+sgb.schools.map(function(s){ return opt(s); }).join('') + '<option value="__new">＋ 다른 학교 입력…</option>';
+sSel.value = sgb.school;
+renderSgbBody();
+}
+function renderSgbBody(){
+const box = document.getElementById('sgbBody');
+if (!sgb.school){
+box.innerHTML = '<div class="empty"><div class="big">학교를 먼저 고르세요</div><div>위의 학교 목록에서 "＋ 다른 학교 입력…"으로 새 학교를 만들 수 있어요.</div></div>';
+return;
+}
+const classes = {};
+sgb.list.forEach(function(e){ if (e.class_name) classes[e.class_name] = true; });
+const clsList = Object.keys(classes).sort(byClassName);
+if (sgb.filter.cls && !classes[sgb.filter.cls]) sgb.filter.cls = '';
+const f = sgb.filter;
+box.innerHTML =
+'<div class="sgb-sum" id="sgbSum"></div>' +
+'<div class="sgb-bar">' +
+'<div class="flex">' +
+'<button class="btn' + (sgb.panel === 'roster' ? '' : ' ghost') + ' sm" onclick="sgbPanel(\'roster\')">명단에서 고르기</button>' +
+'<button class="btn' + (sgb.panel === 'manual' ? '' : ' ghost') + ' sm" onclick="sgbPanel(\'manual\')">직접 추가</button>' +
+'<button class="btn' + (sgb.panel === 'paste' ? '' : ' ghost') + ' sm" onclick="sgbPanel(\'paste\')">붙여넣어 일괄 추가</button>' +
+'</div>' +
+'<div class="flex">' +
+'<label class="field">반<select onchange="sgbFilter(\'cls\', this.value)"><option value="">전체</option>' +
+clsList.map(function(c){ return '<option' + (c === f.cls ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select></label>' +
+'<label class="field">영역<select onchange="sgbFilter(\'area\', this.value)">' + sgbAreaOpts(f.area, true) + '</select></label>' +
+'<label class="field">찾기<input type="text" value="' + esc(f.q) + '" placeholder="이름 · 과목" oninput="sgbFilter(\'q\', this.value)"/></label>' +
+'</div></div>' +
+'<div id="sgbPanel"></div>' +
+'<div class="sgb-wrap"><div class="sgb-list" id="sgbList"></div><div id="sgbEditor"></div></div>';
+renderSgbSum();
+renderSgbPanel();
+renderSgbList();
+renderSgbEditor();
+}
+function renderSgbSum(){
+const el = document.getElementById('sgbSum');
+if (!el) return;
+const people = {};
+let done = 0, over = 0, empty = 0;
+sgb.list.forEach(function(e){
+people[e.class_name + '|' + e.number + '|' + e.name] = true;
+if (e.status === 'done') done++;
+if (!e.content.trim()) empty++;
+if (sgbBytes(e.content) > sgbArea(e.area).max) over++;
+});
+el.innerHTML =
+'<span>' + esc(sgb.year) + '학년도 ' + esc(sgb.school) + '</span>' +
+'<span>대상 학생 <b>' + Object.keys(people).length + '명</b></span>' +
+'<span>기록 <b>' + sgb.list.length + '건</b></span>' +
+'<span>완료 <b>' + done + '</b> · 작성 중 <b>' + (sgb.list.length - done) + '</b></span>' +
+(empty ? '<span>문안 비어 있음 <b>' + empty + '</b></span>' : '') +
+(over ? '<span class="over">바이트 초과 <b>' + over + '</b></span>' : '');
+}
+function sgbFilter(k, v){ sgb.filter[k] = v; renderSgbList(); }
+function sgbVisible(){
+const f = sgb.filter, q = f.q.trim();
+return sgb.list.filter(function(e){
+if (f.cls && e.class_name !== f.cls) return false;
+if (f.area && e.area !== f.area) return false;
+if (q && (e.name + ' ' + e.subject + ' ' + e.class_name).indexOf(q) < 0) return false;
+return true;
+});
+}
+function renderSgbList(){
+const box = document.getElementById('sgbList');
+if (!box) return;
+const list = sgbVisible();
+if (!list.length){
+box.innerHTML = '<div class="empty" style="border:none">' + (sgb.list.length ? '조건에 맞는 대상자가 없습니다.' : '아직 대상자가 없습니다.<br>위의 버튼으로 추가하세요.') + '</div>';
+return;
+}
+box.innerHTML = list.map(function(e){
+const d = (e.id === sgb.selId && sgb.draft) ? sgb.draft : e;
+const b = sgbBytes(d.content), max = sgbArea(d.area).max;
+return '<button type="button" class="sgb-item' + (e.id === sgb.selId ? ' active' : '') + '" onclick="sgbSelect(' + e.id + ')">' +
+'<span class="no">' + esc(d.class_name || '-') + (d.number ? '<br>' + d.number + '번' : '') + '</span>' +
+'<b>' + esc(d.name) + (e.id === sgb.selId && sgb.dirty ? ' <span class="muted" style="font-weight:500;font-size:11px">· 고치는 중</span>' : '') + '</b>' +
+'<span class="st"><span class="badge' + (d.status === 'done' ? ' ok">완료' : ' warn">작성 중') + '</span>' +
+'<span class="sgb-bytes' + (b > max ? ' over' : '') + '">' + sgbNum(b) + 'B</span></span>' +
+'<span class="tag">' + esc(sgbTag(d)) + '</span></button>';
+}).join('');
+}
+
+/* 대상자 추가 패널 */
+function sgbPanel(p){ sgb.panel = sgb.panel === p ? '' : p; renderSgbBody(); }
+function sgbAddHead(){
+const area = sgb.addArea || '세특';
+return '<div class="row" style="margin-bottom:8px">' +
+'<label class="field">영역<select id="sgbAddArea" onchange="sgb.addArea=this.value">' + sgbAreaOpts(area) + '</select></label>' +
+'<label class="field">과목 (교과 세특)<input type="text" id="sgbAddSubj" value="' + esc(sgb.addSubj || '') + '" placeholder="예: 정보" oninput="sgb.addSubj=this.value"/></label>' +
+'<label class="field">학기<select id="sgbAddSem"><option value="1"' + (settings.semester === 1 ? ' selected' : '') + '>1학기</option><option value="2"' + (settings.semester === 2 ? ' selected' : '') + '>2학기</option></select></label>' +
+'</div>';
+}
+// 이미 같은 영역 · 과목으로 등록된 학생인지
+function sgbHas(cls, num, name, area, subj){
+return sgb.list.some(function(e){
+return e.class_name === cls && (e.number || 0) === (num || 0) && e.name === name && e.area === area && e.subject === subj;
+});
+}
+function renderSgbPanel(){
+const box = document.getElementById('sgbPanel');
+if (!box) return;
+if (!sgb.panel){ box.innerHTML = ''; return; }
+const close = '<button class="btn ghost sm" onclick="sgbPanel(\'\')">닫기</button>';
+if (sgb.panel === 'roster'){
+if (!sgb.roster.length){
+box.innerHTML = '<div class="sgb-panel"><h3>명단에서 고르기</h3><div class="muted" style="font-size:13px">' + esc(sgb.year) + '학년도 ' + esc(sgb.school) +
+' 학생 명단이 없습니다. 수행평가 › 학생 명단에 먼저 올리거나, "직접 추가" · "붙여넣어 일괄 추가"를 쓰세요.</div><div style="margin-top:8px">' + close + '</div></div>';
+return;
+}
+const area = sgb.addArea || '세특', subj = (sgb.addSubj || '').trim();
+const byCls = {};
+sgb.roster.forEach(function(s){ (byCls[s.class_name] = byCls[s.class_name] || []).push(s); });
+box.innerHTML = '<div class="sgb-panel"><h3>명단에서 고르기</h3>' + sgbAddHead() +
+'<div class="sgb-roster">' + Object.keys(byCls).sort(byClassName).map(function(c){
+return '<div class="sgb-cls"><div class="sgb-cls-head">' + esc(c) + '반 <button type="button" onclick="sgbCheckCls(this)">모두</button></div>' +
+byCls[c].map(function(s){
+const has = sgbHas(s.class_name, s.number, s.name, area, subj);
+return '<label' + (has ? ' class="has"' : '') + '><input type="checkbox" value="' + s.id + '"' + (has ? ' disabled' : '') + '/>' +
+s.number + '. ' + esc(s.name) + (has ? '<small>추가됨</small>' : '') + '</label>';
+}).join('') + '</div>';
+}).join('') + '</div>' +
+'<div class="flex"><button class="btn" onclick="sgbAddFromRoster()">고른 학생 추가</button>' + close + '</div>' +
+'<div class="hint">영역 · 과목을 바꾸면 "추가됨" 표시는 다시 열 때 그 영역 · 과목 기준으로 바뀝니다.</div></div>';
+} else if (sgb.panel === 'manual'){
+box.innerHTML = '<div class="sgb-panel"><h3>직접 추가</h3>' + sgbAddHead() +
+'<div class="row" style="margin-bottom:8px">' +
+'<label class="field">반<input type="text" id="sgbAddCls" placeholder="예: 1-3"/></label>' +
+'<label class="field">번호<input type="number" id="sgbAddNum" min="1" max="99"/></label>' +
+'<label class="field">이름<input type="text" id="sgbAddName" onkeydown="if(event.key===\'Enter\')sgbAddManual()"/></label>' +
+'</div><div class="flex"><button class="btn" onclick="sgbAddManual()">추가</button>' + close + '</div></div>';
+} else if (sgb.panel === 'paste'){
+box.innerHTML = '<div class="sgb-panel"><h3>붙여넣어 일괄 추가</h3>' + sgbAddHead() +
+'<textarea id="sgbPaste" rows="7" oninput="sgbPastePreview()" placeholder="엑셀에서 열을 그대로 복사해 붙여넣으세요. 한 줄에 한 명.\n반\t번호\t이름\t기재 문안(없어도 됨)\n1-3\t12\t홍길동\t…\n10312 홍길동   ← 학번 + 이름도 됩니다"></textarea>' +
+'<div class="hint" id="sgbPasteInfo">반 · 번호 · 이름 순서. 네 번째 열이 있으면 기재 문안으로 넣습니다 (지난 학년도 자료를 옮길 때 편해요).</div>' +
+'<div class="flex" style="margin-top:8px"><button class="btn" onclick="sgbAddFromPaste()">추가</button>' + close + '</div></div>';
+}
+}
+function sgbCheckCls(btn){
+const boxes = btn.closest('.sgb-cls').querySelectorAll('input:not(:disabled)');
+const all = Array.prototype.every.call(boxes, function(b){ return b.checked; });
+boxes.forEach(function(b){ b.checked = !all; });
+}
+function sgbAddOpts(){
+return {
+area: document.getElementById('sgbAddArea').value,
+subject: document.getElementById('sgbAddSubj').value.trim(),
+semester: Number(document.getElementById('sgbAddSem').value) === 2 ? 2 : 1
+};
+}
+// 붙여넣은 글 → [{class_name, number, name, content}]
+function sgbParsePaste(text){
+const out = [], bad = [];
+String(text || '').replace(/\r/g, '').split('\n').forEach(function(line, i){
+if (!line.trim()) return;
+let cols = line.indexOf('\t') >= 0 ? line.split('\t') : line.trim().split(/\s+/);
+cols = cols.map(function(c){ return c.trim(); });
+if (/^(반|학번)$/.test(cols[0])) return; // 제목 줄
+let r = null;
+const hak = /^(\d)(\d{2})(\d{2})$/.exec(cols[0]); // 학번 10312 → 1-3 12번
+if (hak && cols[1] && !/^\d+$/.test(cols[1])){
+r = { class_name: hak[1] + '-' + Number(hak[2]), number: Number(hak[3]), name: cols[1], content: cols.slice(2).join(line.indexOf('\t') >= 0 ? '\t' : ' ') };
+} else if (cols.length >= 3 && /^\d+$/.test(cols[1]) && cols[2]){
+r = { class_name: cols[0], number: Number(cols[1]), name: cols[2], content: cols.slice(3).join(line.indexOf('\t') >= 0 ? '\t' : ' ') };
+}
+if (r) out.push(r); else bad.push(i + 1);
+});
+return { rows: out, bad: bad };
+}
+function sgbPastePreview(){
+const p = sgbParsePaste(document.getElementById('sgbPaste').value);
+document.getElementById('sgbPasteInfo').innerHTML = '<b>' + p.rows.length + '명</b> 인식' +
+(p.rows.filter(function(r){ return r.content; }).length ? ' (문안 있는 줄 ' + p.rows.filter(function(r){ return r.content; }).length + ')' : '') +
+(p.bad.length ? ' · <span style="color:var(--danger)">형식이 맞지 않는 줄: ' + p.bad.slice(0, 8).join(', ') + (p.bad.length > 8 ? ' …' : '') + '</span>' : '');
+}
+async function sgbInsert(rows){
+const o = sgbAddOpts();
+const fresh = rows.filter(function(r){ return !sgbHas(r.class_name, r.number, r.name, o.area, o.subject); });
+const skipped = rows.length - fresh.length;
+if (!fresh.length){ toast(skipped ? '이미 모두 같은 영역 · 과목으로 등록되어 있습니다.' : '추가할 학생이 없습니다.', 'err'); return false; }
+const ins = fresh.map(function(r){
+return {
+school_year: sgb.year, semester: o.semester, school: sgb.school,
+class_name: r.class_name || '', number: r.number || null, name: r.name,
+area: o.area, subject: o.subject, content: r.content || ''
+};
+});
+try {
+const added = must(await sb.from('sgb_entries').insert(ins).select('*'));
+sgb.list = sgb.list.concat(added).sort(sgbSort);
+sgb.past.loadedYear = 0;
+if (sgb.schools.indexOf(sgb.school) < 0) sgb.schools.push(sgb.school);
+if (!sgb.dirty && added.length){ sgb.selId = added[0].id; sgb.draft = Object.assign({}, added[0]); }
+toast(added.length + '건 추가했습니다' + (skipped ? ' (이미 있는 ' + skipped + '명 제외)' : '') + '.', 'ok');
+return true;
+} catch (e) { toast(sgbNoTable(e).replace(/<[^>]+>/g, ''), 'err'); return false; }
+}
+async function sgbAddFromRoster(){
+const ids = {};
+document.querySelectorAll('#sgbPanel .sgb-roster input:checked').forEach(function(b){ ids[b.value] = true; });
+const rows = sgb.roster.filter(function(s){ return ids[s.id]; });
+if (!rows.length){ toast('추가할 학생을 고르세요.', 'err'); return; }
+if (await sgbInsert(rows)) renderSgbBody();
+}
+async function sgbAddManual(){
+const name = document.getElementById('sgbAddName').value.trim();
+if (!name){ toast('이름을 입력하세요.', 'err'); return; }
+const row = { class_name: document.getElementById('sgbAddCls').value.trim(), number: Number(document.getElementById('sgbAddNum').value) || null, name: name };
+if (await sgbInsert([row])) renderSgbBody();
+}
+async function sgbAddFromPaste(){
+const p = sgbParsePaste(document.getElementById('sgbPaste').value);
+if (!p.rows.length){ toast('인식된 줄이 없습니다. 반 · 번호 · 이름 순서인지 확인하세요.', 'err'); return; }
+if (p.bad.length && !confirm('형식이 맞지 않는 ' + p.bad.length + '줄은 빼고 ' + p.rows.length + '명을 추가할까요?')) return;
+if (await sgbInsert(p.rows)){ sgb.panel = ''; renderSgbBody(); }
+}
+
+/* 편집기 */
+function sgbSelect(id){
+if (id === sgb.selId) return;
+if (!sgbLeave()) return;
+const e = sgbFind(id);
+sgb.selId = e ? id : null;
+sgb.draft = e ? Object.assign({}, e) : null;
+sgb.dirty = false;
+renderSgbList();
+renderSgbEditor();
+}
+function renderSgbEditor(){
+const box = document.getElementById('sgbEditor');
+if (!box) return;
+const d = sgb.draft;
+if (!d){
+box.innerHTML = '<div class="empty">왼쪽 목록에서 학생을 고르면 여기서 기재 문안을 씁니다.</div>';
+return;
+}
+const sem = function(n){ return '<option value="' + n + '"' + (d.semester === n ? ' selected' : '') + '>' + n + '학기</option>'; };
+box.innerHTML = '<div class="sgb-ed" onkeydown="sgbKey(event)">' +
+'<div class="sgb-ed-head"><b>' + esc(sgbWho(d)) + '</b><span class="muted" style="font-size:12px">' +
+(d.updated_at ? '마지막 저장 ' + esc(seoulDateTime(d.updated_at)) : '') + '</span></div>' +
+'<div class="row">' +
+'<label class="field">반<input type="text" value="' + esc(d.class_name) + '" oninput="sgbSet(\'class_name\', this.value)"/></label>' +
+'<label class="field">번호<input type="number" min="1" max="99" value="' + esc(d.number || '') + '" oninput="sgbSet(\'number\', Number(this.value) || null)"/></label>' +
+'<label class="field">이름<input type="text" value="' + esc(d.name) + '" oninput="sgbSet(\'name\', this.value)"/></label>' +
+'<label class="field">학기<select onchange="sgbSet(\'semester\', Number(this.value))">' + sem(1) + sem(2) + '</select></label>' +
+'<label class="field">영역<select onchange="sgbSet(\'area\', this.value)">' + sgbAreaOpts(d.area) + '</select></label>' +
+'<label class="field">과목<input type="text" value="' + esc(d.subject) + '" placeholder="교과 세특일 때" oninput="sgbSet(\'subject\', this.value)"/></label>' +
+'</div>' +
+'<label class="field wide">관찰 · 활동 메모 <span class="muted">(참고용, 기재 안 함)</span><textarea rows="3" placeholder="수업 중 관찰한 내용, 산출물, 발표 주제 등" oninput="sgbSet(\'memo\', this.value)">' + esc(d.memo) + '</textarea></label>' +
+'<label class="field wide">기재 문안<textarea rows="9" placeholder="학교생활기록부에 들어갈 문장" oninput="sgbSet(\'content\', this.value)">' + esc(d.content) + '</textarea></label>' +
+'<div class="sgb-meter"><div class="pbar" id="sgbBar"><i></i></div><span id="sgbCount"></span></div>' +
+'<div class="sgb-ed-foot">' +
+'<label class="pick-opt" style="margin:0"><input type="checkbox"' + (d.status === 'done' ? ' checked' : '') + ' onchange="sgbSet(\'status\', this.checked ? \'done\' : \'draft\')"/> 작성 완료</label>' +
+'<div class="flex">' +
+'<button class="btn ghost sm" onclick="sgbCopy(sgb.draft.content)">문안 복사</button>' +
+'<button class="btn danger sm" onclick="sgbDelete()">삭제</button>' +
+'<button class="btn ghost" onclick="sgbSave(true)">저장하고 다음 ›</button>' +
+'<button class="btn" id="sgbSaveBtn" onclick="sgbSave(false)">저장</button>' +
+'</div></div></div>';
+sgbMeter();
+}
+function sgbMeter(){
+const d = sgb.draft;
+if (!d) return;
+const b = sgbBytes(d.content), max = sgbArea(d.area).max, over = b > max;
+const bar = document.getElementById('sgbBar'), cnt = document.getElementById('sgbCount');
+if (!bar) return;
+bar.classList.toggle('over', over);
+bar.firstChild.style.width = Math.min(100, Math.round(b / max * 100)) + '%';
+cnt.className = over ? 'over' : '';
+cnt.textContent = sgbNum(b) + ' / ' + sgbNum(max) + ' byte · ' + sgbNum(String(d.content).replace(/\r/g, '').length) + '자' +
+(over ? ' · ' + sgbNum(b - max) + 'B 초과' : '');
+const btn = document.getElementById('sgbSaveBtn');
+if (btn) btn.textContent = sgb.dirty ? '저장 •' : '저장';
+}
+function sgbSet(k, v){
+if (!sgb.draft) return;
+sgb.draft[k] = v;
+const first = !sgb.dirty;
+sgb.dirty = true;
+sgbMeter();
+if (first || k === 'status' || k === 'area' || k === 'content') renderSgbList();
+}
+function sgbKey(e){
+if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')){ e.preventDefault(); sgbSave(false); }
+}
+async function sgbSave(next){
+const d = sgb.draft;
+if (!d) return;
+if (!String(d.name || '').trim()){ toast('이름을 입력하세요.', 'err'); return; }
+const row = {
+class_name: String(d.class_name || '').trim(), number: d.number || null, name: String(d.name).trim(),
+semester: d.semester === 2 ? 2 : 1, area: d.area, subject: String(d.subject || '').trim(),
+memo: d.memo || '', content: d.content || '', status: d.status === 'done' ? 'done' : 'draft',
+updated_at: new Date().toISOString()
+};
+try { must(await sb.from('sgb_entries').update(row).eq('id', d.id)); }
+catch (e) { toast(e.message, 'err'); return; }
+const e = sgbFind(d.id);
+Object.assign(e, row);
+sgb.list.sort(sgbSort);
+sgb.dirty = false;
+sgb.past.loadedYear = 0;
+toast('저장했습니다.', 'ok');
+if (next){
+const vis = sgbVisible();
+const i = vis.indexOf(e);
+const n = vis[i + 1];
+if (n){ sgb.selId = n.id; sgb.draft = Object.assign({}, n); }
+else { sgb.draft = Object.assign({}, e); toast('마지막 학생입니다.', 'ok'); }
+} else sgb.draft = Object.assign({}, e);
+renderSgbSum();
+renderSgbList();
+renderSgbEditor();
+}
+async function sgbDelete(){
+const d = sgb.draft;
+if (!d || !confirm(sgbWho(d) + ' 학생의 ' + sgbTag(d) + ' 기록을 삭제할까요?')) return;
+try { must(await sb.from('sgb_entries').delete().eq('id', d.id)); }
+catch (e) { toast(e.message, 'err'); return; }
+const vis = sgbVisible();
+const i = vis.findIndex(function(x){ return x.id === d.id; });
+const n = vis[i + 1] || vis[i - 1] || null;
+sgb.list = sgb.list.filter(function(x){ return x.id !== d.id; });
+sgb.selId = n ? n.id : null;
+sgb.draft = n ? Object.assign({}, n) : null;
+sgb.dirty = false;
+sgb.past.loadedYear = 0;
+toast('삭제되었습니다.', 'ok');
+renderSgbBody();
+}
+function sgbCopy(text){
+if (!text){ toast('복사할 문안이 없습니다.', 'err'); return; }
+navigator.clipboard.writeText(text).then(function(){ toast('문안을 복사했습니다.', 'ok'); },
+function(){ toast('복사하지 못했습니다.', 'err'); });
+}
+
+/* ---------- [지난 학년도 조회] ---------- */
+async function loadSgbPast(){
+const P = sgb.past;
+const box = document.getElementById('sgbPastBody');
+try {
+if (!P.years.length) P.years = await sgbYears();
+if (!P.year) P.year = (settings.year || schoolYearOf(state.today)) - 1; // 기본 = 작년 (2026학년도면 2025)
+if (P.loadedYear !== P.year){
+box.innerHTML = '<div class="skeleton"><span class="spinner"></span>' + P.year + '학년도 기록을 불러오는 중...</div>';
+const y = P.year;
+const rows = await fetchAll(function(){ return sb.from('sgb_entries').select('*').eq('school_year', y).order('id'); });
+if (P.year !== y) return;
+P.list = rows.sort(function(a, b){ return String(a.school).localeCompare(String(b.school), 'ko') || sgbSort(a, b); });
+P.loadedYear = y; P.open = {};
+}
+} catch (e) {
+box.innerHTML = '<div class="empty"><div class="big">불러오기 실패</div><div>' + sgbNoTable(e) + '</div></div>';
+return;
+}
+if (state.view !== 'sgbpast') return;
+renderSgbPast();
+}
+function sgbPastPickYear(){
+sgb.past.year = Number(document.getElementById('sgbPastYear').value);
+sgb.past.school = '';
+loadSgbPast();
+}
+function sgbPastSet(k, v){ sgb.past[k] = v; renderSgbPast(); }
+function sgbPastVisible(){
+const P = sgb.past, q = P.q.trim();
+return P.list.filter(function(e){
+if (P.school && e.school !== P.school) return false;
+if (P.area && e.area !== P.area) return false;
+if (P.status && e.status !== P.status) return false;
+if (q && [e.name, e.class_name, e.subject, e.content, e.memo, e.school].join(' ').indexOf(q) < 0) return false;
+return true;
+});
+}
+function renderSgbPast(){
+const P = sgb.past;
+const years = P.years.slice();
+if (years.indexOf(P.year) < 0){ years.push(P.year); years.sort(function(a, b){ return b - a; }); }
+const ySel = document.getElementById('sgbPastYear');
+ySel.innerHTML = years.map(function(y){ return opt(y, y + '학년도' + (y === settings.year ? ' (지금)' : '')); }).join('');
+ySel.value = P.year;
+// 학교별 요약
+const bySchool = {};
+P.list.forEach(function(e){
+const s = bySchool[e.school] = bySchool[e.school] || { n: 0, done: 0, people: {} };
+s.n++; if (e.status === 'done') s.done++;
+s.people[e.class_name + '|' + e.number + '|' + e.name] = true;
+});
+const schools = Object.keys(bySchool).sort();
+if (P.school && !bySchool[P.school]) P.school = '';
+document.getElementById('sgbPastSchool').innerHTML = '<option value="">전체 (' + schools.length + '개 학교)</option>' +
+schools.map(function(s){ return '<option value="' + esc(s) + '"' + (s === P.school ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('');
+document.getElementById('sgbPastArea').innerHTML = sgbAreaOpts(P.area, true);
+document.getElementById('sgbPastStatus').value = P.status;
+const box = document.getElementById('sgbPastBody');
+if (!P.list.length){
+box.innerHTML = '<div class="empty"><div class="big">' + P.year + '학년도 생기부 기록이 없습니다</div>' +
+'<div>[대상자 입력] 탭에서 학년도를 ' + P.year + '로 바꾸고 "붙여넣어 일괄 추가"로 그해 자료를 옮겨 둘 수 있어요.</div></div>';
+return;
+}
+const list = sgbPastVisible();
+const cards = '<div class="sgb-schools">' +
+'<button type="button" class="' + (P.school ? '' : 'active') + '" onclick="sgbPastSet(\'school\', \'\')"><b>전체</b><div>' + P.list.length + '건</div></button>' +
+schools.map(function(s){
+const v = bySchool[s];
+return '<button type="button" class="' + (P.school === s ? 'active' : '') + '" onclick="sgbPastSet(\'school\', ' + esc(JSON.stringify(s)) + ')">' + chip(s) +
+'<div>학생 ' + Object.keys(v.people).length + '명 · ' + v.n + '건 · 완료 ' + v.done + '</div></button>';
+}).join('') + '</div>';
+if (!list.length){
+box.innerHTML = cards + '<div class="empty">조건에 맞는 기록이 없습니다.</div>';
+return;
+}
+box.innerHTML = cards +
+'<div class="muted" style="font-size:12px; margin-bottom:6px">' + list.length + '건 표시</div>' +
+'<div style="overflow-x:auto"><table class="sgb-table"><thead><tr>' +
+'<th>학교</th><th>학기</th><th>반 · 번호</th><th>이름</th><th>영역 · 과목</th><th>기재 문안</th><th class="num">바이트</th><th>상태</th><th></th>' +
+'</tr></thead><tbody>' + list.map(function(e){
+const b = sgbBytes(e.content), over = b > sgbArea(e.area).max;
+return '<tr>' +
+'<td class="nw">' + chip(e.school) + '</td>' +
+'<td class="nw">' + e.semester + '학기</td>' +
+'<td class="nw">' + esc(e.class_name || '-') + (e.number ? ' · ' + e.number + '번' : '') + '</td>' +
+'<td class="nw"><b>' + esc(e.name) + '</b></td>' +
+'<td class="nw">' + esc(sgbTag(e)) + '</td>' +
+'<td class="txt"><div class="sgb-clip' + (P.open[e.id] ? ' open' : '') + '" onclick="sgbPastToggle(' + e.id + ')" title="눌러서 펼치기 · 접기">' +
+(e.content ? esc(e.content) : '<span class="muted">(문안 없음)</span>') +
+(P.open[e.id] && e.memo ? '<span class="m">메모: ' + esc(e.memo) + '</span>' : '') + '</div></td>' +
+'<td class="num nw"><span class="sgb-bytes' + (over ? ' over' : '') + '">' + sgbNum(b) + '</span></td>' +
+'<td class="nw"><span class="badge' + (e.status === 'done' ? ' ok">완료' : ' warn">작성 중') + '</span></td>' +
+'<td><div class="acts"><button class="btn ghost sm" onclick="sgbCopy(sgbPastText(' + e.id + '))">복사</button>' +
+'<button class="btn ghost sm" onclick="sgbGoEdit(' + e.id + ')">고치기</button></div></td></tr>';
+}).join('') + '</tbody></table></div>';
+}
+function sgbPastFind(id){
+for (let i = 0; i < sgb.past.list.length; i++) if (sgb.past.list[i].id === id) return sgb.past.list[i];
+return null;
+}
+function sgbPastText(id){ const e = sgbPastFind(id); return e ? e.content : ''; }
+function sgbPastToggle(id){
+if (window.getSelection && String(window.getSelection())) return; // 글을 고르는 중이면 접지 않음
+sgb.past.open[id] = !sgb.past.open[id];
+renderSgbPast();
+}
+// 조회 목록의 기록 → [대상자 입력]에서 그 학년도 · 학교 · 학생을 열기
+function sgbGoEdit(id){
+const e = sgbPastFind(id);
+if (!e || !sgbLeave()) return;
+sgb.year = e.school_year; sgb.school = e.school;
+sgb.selId = e.id; sgb.draft = Object.assign({}, e); sgb.dirty = false;
+sgb.panel = ''; sgb.filter = { cls: '', area: '', q: '' };
+sgb.list = [];
+document.querySelector('.tab[data-view="sgb"]').click();
+}
+function sgbPastRows(){
+return sgbPastVisible().map(function(e){
+return [e.school_year, e.semester, e.school, e.class_name, e.number || '', e.name, sgbArea(e.area).label, e.subject,
+e.content, sgbBytes(e.content), e.status === 'done' ? '완료' : '작성 중', e.memo];
+});
+}
+function sgbPastCsv(){
+const rows = sgbPastRows();
+if (!rows.length){ toast('내려받을 기록이 없습니다.', 'err'); return; }
+const head = ['학년도', '학기', '학교', '반', '번호', '이름', '영역', '과목', '기재 문안', '바이트', '상태', '활동 메모'];
+const cell = function(v){ v = String(v == null ? '' : v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+const csv = '﻿' + [head].concat(rows).map(function(r){ return r.map(cell).join(','); }).join('\r\n');
+const a = document.createElement('a');
+a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+a.download = '생기부_' + sgb.past.year + '학년도' + (sgb.past.school ? '_' + sgb.past.school : '') + '.csv';
+document.body.appendChild(a); a.click(); a.remove();
+setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+}
+function sgbPastPrint(){
+const list = sgbPastVisible();
+if (!list.length){ toast('인쇄할 기록이 없습니다.', 'err'); return; }
+const w = window.open('', '_blank');
+if (!w){ toast('팝업이 차단되었습니다.', 'err'); return; }
+w.document.write('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>생기부 ' + sgb.past.year + '학년도</title>' +
+'<style>body{font-family:sans-serif;margin:16px;font-size:12px}h1{font-size:16px}table{width:100%;border-collapse:collapse}' +
+'th,td{border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;text-align:left}th{background:#f1f5f9}' +
+'td.t{white-space:pre-wrap;line-height:1.5}tr{break-inside:avoid}@media print{body{margin:0}}</style></head><body>' +
+'<h1>' + sgb.past.year + '학년도 생기부' + (sgb.past.school ? ' · ' + esc(sgb.past.school) : '') + ' (' + list.length + '건)</h1>' +
+'<table><thead><tr><th>학교</th><th>학기</th><th>반 · 번호</th><th>이름</th><th>영역 · 과목</th><th>기재 문안</th><th>바이트</th></tr></thead><tbody>' +
+list.map(function(e){
+return '<tr><td>' + esc(e.school) + '</td><td>' + e.semester + '</td><td>' + esc(e.class_name) + (e.number ? ' · ' + e.number : '') +
+'</td><td>' + esc(e.name) + '</td><td>' + esc(sgbTag(e)) + '</td><td class="t">' + esc(e.content) + '</td><td>' + sgbNum(sgbBytes(e.content)) + '</td></tr>';
+}).join('') + '</tbody></table><script>window.onload=function(){window.print()}<\/script></body></html>');
+w.document.close();
 }
 
 document.addEventListener('DOMContentLoaded', function(){
