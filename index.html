@@ -3848,11 +3848,31 @@ x1 = Math.min(c.width - 1, x1 + pad); y1 = Math.min(c.height - 1, y1 + pad);
 const out = document.createElement('canvas');
 out.width = x1 - x0 + 1; out.height = y1 - y0 + 1;
 out.getContext('2d').drawImage(c, x0, y0, out.width, out.height, 0, 0, out.width, out.height);
-ok({ base64: out.toDataURL('image/png').split(',')[1], w: out.width, h: out.height });
+ok({ base64: out.toDataURL('image/png').split(',')[1], w: out.width, h: out.height, canvas: out, bold: {} });
 };
 img.onerror = function(){ ok(null); };
 img.src = dataUrl;
 });
+}
+// 작은 칸에 줄여 넣으면 가는 펜 획이 흐려지므로, 줄인 뒤 획 굵기가 strokePx 쯤 되도록 굵고 진하게 만듦
+// scale = 서명 그림 1px 이 칸에서 차지할 크기
+function neisBold(pic, scale, strokePx){
+const r = Math.max(0, Math.min(25, Math.round(strokePx / scale / 2 - 1)));
+if (pic.bold[r]) return pic.bold[r];
+const c = document.createElement('canvas');
+c.width = pic.w + r * 2; c.height = pic.h + r * 2;
+const g = c.getContext('2d');
+for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++){
+if (dx * dx + dy * dy <= r * r) g.drawImage(pic.canvas, r + dx, r + dy);
+}
+// 흰 배경을 빼고 획만 진한 남색으로
+const im = g.getImageData(0, 0, c.width, c.height), d = im.data;
+for (let i = 0; i < d.length; i += 4){
+const ink = d[i + 3] > 20 && (d[i] < 235 || d[i + 1] < 235 || d[i + 2] < 235);
+d[i] = 15; d[i + 1] = 23; d[i + 2] = 42; d[i + 3] = ink ? 255 : 0;
+}
+g.putImageData(im, 0, 0);
+return (pic.bold[r] = { base64: c.toDataURL('image/png').split(',')[1], w: c.width, h: c.height });
 }
 // 엑셀 열 너비(글자 수) · 행 높이(pt) → 화면 픽셀
 const neisColPx = function(ws, c){ const w = ws.getColumn(c).width; return w ? Math.floor(w * 7) : 64; }; // 저장된 너비에 여백이 이미 들어 있음
@@ -3961,7 +3981,7 @@ if (best > w * 0.3) hs.push({ y: y, x0: bx - best + 1, x1: bx });
 }
 if (hs.length < 3) return null;
 const lines = pdfGroup(hs, 'y').map(function(g){
-return { y: g.mid, x0: Math.min.apply(null, g.items.map(function(v){ return v.x0; })), x1: Math.max.apply(null, g.items.map(function(v){ return v.x1; })) };
+return { y: g.mid, ys: g.start, ye: g.end, x0: Math.min.apply(null, g.items.map(function(v){ return v.x0; })), x1: Math.max.apply(null, g.items.map(function(v){ return v.x1; })) };
 });
 // 가장 위의 가로선과 왼쪽 · 오른쪽 끝이 같은 선들 = 표
 const top = lines[0];
@@ -3990,19 +4010,39 @@ return all > 0 && n >= all * 0.85;
 const students = [];
 for (let i = 1; i < rows.length - 1; i++){
 if (!vline(cols[1], rows[i].y, rows[i + 1].y)) break;
-students.push({ y0: rows[i].y, y1: rows[i + 1].y });
+// y0 · y1 = 선 가운데, in0 · in1 = 선 굵기를 뺀 칸 안쪽
+students.push({ y0: rows[i].y, y1: rows[i + 1].y, in0: rows[i].ye + 1, in1: rows[i + 1].ys - 1 });
 }
-return { cols: cols, students: students };
+const colEdges = pdfGroup(vs, 'x').map(function(g){ return { s: g.start, e: g.end }; });
+return { cols: cols, colEdges: colEdges, students: students };
 }
-// 첫 칸(반/번호) 글자 그림을 잘라 OCR 하기 좋게 흰 여백을 둠
+// 첫 칸(반/번호)의 글자만 잘라 2배로 키우고 흰 여백을 둠
+// 칸 가장자리에 남은 표 선(거의 한 줄 내내 검은 가로 · 세로 줄)은 글자로 보지 않음
 function pdfCrop(canvas, x0, y0, x1, y1){
-const pad = 20, ins = 4;
-const cw = Math.round(x1 - x0) - ins * 2, ch = Math.round(y1 - y0) - ins * 2;
+x0 = Math.round(x0) + 2; y0 = Math.round(y0) + 1; x1 = Math.round(x1) - 2; y1 = Math.round(y1) - 1;
+const cw = x1 - x0, ch = y1 - y0;
+const d = canvas.getContext('2d').getImageData(x0, y0, cw, ch).data;
+const dk = function(x, y){ const i = (y * cw + x) * 4; return d[i] + d[i + 1] + d[i + 2] < 450; };
+const rowLine = [], colLine = [];
+for (let y = 0; y < ch; y++){ let n = 0; for (let x = 0; x < cw; x++) n += dk(x, y); rowLine[y] = n > cw * 0.6; }
+for (let x = 0; x < cw; x++){ let n = 0; for (let y = 0; y < ch; y++) n += dk(x, y); colLine[x] = n > ch * 0.6; }
+let bx0 = cw, by0 = ch, bx1 = -1, by1 = -1;
+for (let y = 0; y < ch; y++) if (!rowLine[y]) for (let x = 0; x < cw; x++){
+if (!colLine[x] && dk(x, y)){ if (x < bx0) bx0 = x; if (x > bx1) bx1 = x; if (y < by0) by0 = y; if (y > by1) by1 = y; }
+}
+if (bx1 < 0){ bx0 = 0; by0 = 0; bx1 = cw - 1; by1 = ch - 1; }
+const gw = bx1 - bx0 + 1, gh = by1 - by0 + 1, pad = 24, k = 2;
 const c = document.createElement('canvas');
-c.width = cw + pad * 2; c.height = ch + pad * 2;
+c.width = gw * k + pad * 2; c.height = gh * k + pad * 2;
 const g = c.getContext('2d');
 g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
-g.drawImage(canvas, Math.round(x0) + ins, Math.round(y0) + ins, cw, ch, pad, pad, cw, ch);
+g.imageSmoothingEnabled = true;
+g.drawImage(canvas, x0 + bx0, y0 + by0, gw, gh, pad, pad, gw * k, gh * k);
+// 줄 선 조각이 글자에 닿아 있으면 지움
+const im = g.getImageData(0, 0, c.width, c.height), dd = im.data;
+for (let y = 0; y < gh; y++) if (rowLine[by0 + y]) for (let yy = y * k; yy < (y + 1) * k; yy++)
+for (let x = 0; x < c.width; x++){ const i = ((pad + yy) * c.width + x) * 4; dd[i] = dd[i + 1] = dd[i + 2] = 255; }
+g.putImageData(im, 0, 0);
 return c;
 }
 // 읽지 못한 줄 : 앞뒤 줄이 같은 반이고 번호가 딱 맞게 비어 있으면 채움
@@ -4011,6 +4051,15 @@ for (let i = 0; i < list.length; i++){
 if (list[i].ok) continue;
 let a = i - 1, b = i + 1;
 while (b < list.length && !list[b].ok) b++;
+// 맨 위 · 맨 아래 줄 : 이웃한 두 줄이 같은 반 · 이어진 번호면 그 앞 · 뒤 번호로 채움
+if (a < 0 && b + 1 < list.length && list[b + 1].ok && list[b].k === list[b + 1].k && list[b + 1].n - list[b].n === 1 && list[b].n - b >= 1){
+for (let j = 0; j < b; j++){ list[j].k = list[b].k; list[j].n = list[b].n - (b - j); list[j].ok = true; list[j].guess = true; }
+continue;
+}
+if (b >= list.length && a >= 1 && list[a].ok && list[a - 1].ok && list[a].k === list[a - 1].k && list[a].n - list[a - 1].n === 1){
+for (let j = a + 1; j < list.length; j++){ list[j].k = list[a].k; list[j].n = list[a].n + (j - a); list[j].ok = true; list[j].guess = true; }
+continue;
+}
 if (a < 0 || b >= list.length || !list[a].ok) continue;
 if (list[a].k === list[b].k && list[b].n - list[a].n === b - a){
 for (let j = a + 1; j < b; j++){ list[j].k = list[a].k; list[j].n = list[a].n + (j - a); list[j].ok = true; list[j].guess = true; }
@@ -4059,16 +4108,24 @@ if (!grid || !grid.students.length){ res.sheets.push(p + '쪽 표 없음'); cont
 const cols = grid.cols;
 const list = [];
 for (const row of grid.students){
-const r = await ocr.recognize(pdfCrop(canvas, cols[0], row.y0, cols[1], row.y1));
-const t = String(r.data.text || '').replace(/\s+/g, '');
-const m = t.match(/^(\d{1,2})\/(\d{1,2})$/);
+const ce = grid.colEdges;
+const crop = pdfCrop(canvas, ce[0].e + 1, row.in0, ce[1].s - 1, row.in1);
+let t = String((await ocr.recognize(crop)).data.text || '').replace(/\s+/g, '');
+let m = t.match(/^(\d{1,2})\/(\d{1,2})$/);
+if (!m){
+// 한 번 더 : 글자 한 덩어리로 보고 읽기
+await ocr.setParameters({ tessedit_pageseg_mode: '8' });
+t = String((await ocr.recognize(crop)).data.text || '').replace(/\s+/g, '');
+m = t.match(/^(\d{1,2})\/(\d{1,2})$/);
+await ocr.setParameters({ tessedit_pageseg_mode: '7' });
+}
 list.push(m ? { row: row, k: +m[1], n: +m[2], ok: true, raw: t } : { row: row, ok: false, raw: t });
 }
 pdfFillGaps(list);
 const pg = out.getPage(p - 1);
 let count = 0;
 for (const x of list){
-if (!x.ok){ res.unknown.push(p + '쪽 ' + (list.indexOf(x) + 1) + '번째 줄 (반/번호를 읽지 못함)'); continue; }
+if (!x.ok){ res.unknown.push(p + '쪽 ' + (list.indexOf(x) + 1) + '번째 줄 (반/번호를 읽지 못함' + (x.raw ? ': "' + x.raw + '"' : '') + ')'); continue; }
 const cls = neisClassBy(grade, x.k);
 const label = (cls || x.k + '반') + ' ' + x.n + '번' + (x.guess ? '(앞뒤 줄로 추정)' : '');
 // PDF는 이름을 읽지 못하므로 반이 정해지지 않으면 넣지 않음 (다른 반 같은 번호 학생에게 잘못 넣지 않도록)
@@ -4080,14 +4137,16 @@ if (!(s.student_id in trimmed)) trimmed[s.student_id] = await neisTrimSignature(
 const pic = trimmed[s.student_id];
 if (!pic){ res.unknown.push(label); continue; }
 // 비고 칸(맨 오른쪽 칸) 안쪽에 비율을 지켜 가운데로
-const bx0 = cols[cols.length - 2] + 6, bx1 = cols[cols.length - 1] - 6;
-const by0 = x.row.y0 + 4, by1 = x.row.y1 - 4;
-const sc = Math.min((bx1 - bx0) / pic.w, (by1 - by0) / pic.h);
-const iw = pic.w * sc, ih = pic.h * sc;
+const bx0 = grid.colEdges[cols.length - 2].e + 6, bx1 = grid.colEdges[cols.length - 1].s - 6;
+const by0 = x.row.in0 + 3, by1 = x.row.in1 - 3;
+// 획 굵기 약 0.8pt (PDF_SCALE 배로 그린 그림 기준)
+const bp = neisBold(pic, Math.min((bx1 - bx0) / pic.w, (by1 - by0) / pic.h), 0.8 * PDF_SCALE);
+const sc = Math.min((bx1 - bx0) / bp.w, (by1 - by0) / bp.h);
+const iw = bp.w * sc, ih = bp.h * sc;
 const left = bx0 + ((bx1 - bx0) - iw) / 2, topY = by0 + ((by1 - by0) - ih) / 2;
 const a = vp.convertToPdfPoint(left, topY + ih), b = vp.convertToPdfPoint(left + iw, topY);
-if (!pic.pdfImg) pic.pdfImg = await out.embedPng(pic.base64);
-pg.drawImage(pic.pdfImg, { x: Math.min(a[0], b[0]), y: Math.min(a[1], b[1]), width: Math.abs(b[0] - a[0]), height: Math.abs(b[1] - a[1]) });
+if (!bp.pdfImg) bp.pdfImg = await out.embedPng(bp.base64);
+pg.drawImage(bp.pdfImg, { x: Math.min(a[0], b[0]), y: Math.min(a[1], b[1]), width: Math.abs(b[0] - a[0]), height: Math.abs(b[1] - a[1]) });
 res.put.push(label);
 count++;
 }
@@ -4210,9 +4269,11 @@ if (rg.t === rg.b && neisRowPx(ws, r) < 26) ws.getRow(r).height = 20;
 const ws_ = []; for (let c = rg.l; c <= rg.r; c++) ws_.push(neisColPx(ws, c));
 const hs_ = []; for (let rr = rg.t; rr <= rg.b; rr++) hs_.push(neisRowPx(ws, rr));
 const cw = ws_.reduce(function(a, b){ return a + b; }, 0), ch = hs_.reduce(function(a, b){ return a + b; }, 0);
-const scale = Math.min((cw - 4) / pic.w, (ch - 4) / pic.h);
-const iw = Math.max(1, Math.floor(pic.w * scale)), ih = Math.max(1, Math.floor(pic.h * scale));
-const imgId = wb.addImage({ base64: pic.base64, extension: 'png' });
+const bp = neisBold(pic, Math.min((cw - 4) / pic.w, (ch - 4) / pic.h), 1.6);
+const scale = Math.min((cw - 4) / bp.w, (ch - 4) / bp.h);
+const iw = Math.max(1, Math.floor(bp.w * scale)), ih = Math.max(1, Math.floor(bp.h * scale));
+if (!bp.xlId) bp.xlId = wb.addImage({ base64: bp.base64, extension: 'png' });
+const imgId = bp.xlId;
 ws.addImage(imgId, {
 tl: { col: neisAnchor(ws_, rg.l, (cw - iw) / 2), row: neisAnchor(hs_, rg.t, (ch - ih) / 2) },
 ext: { width: iw, height: ih },
