@@ -544,7 +544,7 @@ display:flex; flex-direction:column; align-items:center; justify-content:center;
 .dash-row{display:flex; flex-wrap:wrap; gap:14px; margin-bottom:14px}
 .dash-sched{flex:1 1 320px; min-width:0}
 .dash-meal{flex:999 1 560px; min-width:0}
-.dash-row2{display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:14px; margin-bottom:14px}
+.dash-row2{display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; margin-bottom:14px}
 .dash-row2 .todo-list{margin-top:4px}
 .neis-tag{font-size:10px; font-weight:700; color:#0f766e; background:#ccfbf1; border-radius:4px; padding:2px 6px; vertical-align:middle}
 .pill-tabs{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px}
@@ -689,7 +689,40 @@ button.seat{cursor:pointer}
 .sgb-cls-head button{font:inherit; font-size:11px; border:1px solid var(--border); background:#fff; border-radius:999px; padding:2px 8px; cursor:pointer; color:#475569}
 .sgb-cls label{display:flex; align-items:center; gap:6px; font-size:13px; padding:2px 0; cursor:pointer}
 .sgb-cls label.has{color:var(--muted)}
-.sgb-cls label small{margin-left:auto; font-size:11px}
+.sgb-cls label small{font-size:11px}
+.sgb-cls label .nm{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.sgb-roster-bar{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; font-size:12px; margin-top:2px}
+.sgb-score{display:inline-block; font-size:11px; font-weight:700; font-variant-numeric:tabular-nums; border-radius:6px; padding:1px 6px; background:#f1f5f9; color:#334155; white-space:nowrap}
+.sgb-score.gA{background:#dcfce7; color:#166534}
+.sgb-score.gB{background:#dbeafe; color:#1e40af}
+.sgb-score.gC{background:#fef9c3; color:#854d0e}
+.sgb-score.gD{background:#ffedd5; color:#9a3412}
+.sgb-score.gE{background:#fee2e2; color:#991b1b}
+.sgb-ed-grade{font-size:13px; color:var(--muted)}
+.sgb-pop{position:fixed; right:20px; bottom:20px; width:380px; max-width:calc(100vw - 24px); max-height:72vh; display:flex; flex-direction:column;
+background:#fff; border:1px solid var(--border-strong); border-radius:14px; box-shadow:0 12px 36px rgba(15,23,42,.22); padding:12px 14px; z-index:900}
+.sgb-pop-head{display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px; font-size:13px}
+.sgb-pop-head b{font-size:16px}
+.sgb-pop-x{border:none; background:#f1f5f9; border-radius:999px; width:26px; height:26px; cursor:pointer; color:#475569; flex-shrink:0}
+.sgb-pop-x:hover{background:#e2e8f0}
+.sgb-pop-body{overflow-y:auto; min-height:0}
+.sgb-pop-total{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-bottom:8px}
+.sgb-pop-total .big{font-size:28px; font-weight:800; font-variant-numeric:tabular-nums}
+.sgb-pop-total .big small{font-size:13px; color:var(--muted); font-weight:600; margin-left:2px}
+.sgb-pop-total .sgb-score{font-size:13px}
+.sgb-pop-total .hint{flex-basis:100%; margin:0}
+.sgb-pop-task{border:1px solid var(--border); border-radius:10px; padding:8px 10px; margin-bottom:8px}
+.sgb-pop-task .tt{display:flex; justify-content:space-between; gap:8px; font-size:13px}
+.sgb-pop-task .tt span{font-size:12px; color:var(--muted); white-space:nowrap}
+.sgb-pop-task .ts{font-size:12px; color:#334155; margin:3px 0 4px}
+.sgb-pop-task ul{list-style:none; margin:0; padding:0}
+.sgb-pop-task li{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto; gap:6px; font-size:12px; padding:3px 0; border-top:1px dashed #eef2f7}
+.sgb-pop-task li .in{font-weight:600}
+.sgb-pop-task li .ld{color:#475569; overflow-wrap:anywhere}
+.sgb-pop-task li b{font-variant-numeric:tabular-nums; white-space:nowrap}
+.sgb-pop-msg{font-size:13px; color:var(--muted); background:#f8fafc; border-radius:10px; padding:14px; text-align:center; line-height:1.6}
+.sgb-pop-auto{display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); margin-top:8px; padding-top:8px; border-top:1px solid var(--border); cursor:pointer}
+@media (max-width: 780px){ .sgb-pop{right:12px; left:12px; bottom:12px; width:auto; max-height:55vh} }
 .sgb-wrap{display:grid; grid-template-columns:minmax(260px,380px) minmax(0,1fr); gap:16px; align-items:start}
 .sgb-list{border:1px solid var(--border); border-radius:12px; padding:6px; max-height:640px; overflow:auto}
 .sgb-item{display:grid; grid-template-columns:52px minmax(0,1fr) auto; grid-template-rows:auto auto; column-gap:8px; width:100%; text-align:left; font:inherit; color:var(--fg); border:1px solid transparent; background:#fff; border-radius:10px; padding:7px 9px; cursor:pointer}
@@ -703,7 +736,7 @@ button.seat{cursor:pointer}
 .sgb-bytes{font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap}
 .sgb-bytes.over{color:#be123c; font-weight:700}
 .sgb-ed{border:1px solid var(--border); border-radius:12px; padding:14px}
-.sgb-ed-head{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+.sgb-ed-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px}
 .sgb-ed-head b{font-size:17px}
 .sgb-ed .row{grid-template-columns:repeat(auto-fit, minmax(110px,1fr)); margin-bottom:10px}
 .sgb-ed label.field.wide{display:flex; margin-bottom:10px}
@@ -907,6 +940,10 @@ body{padding:12px}
 <div class="card">
 <div class="dash-head"><h2>수행평가 현황</h2><button class="btn ghost sm" onclick="goMode('eval')">수행평가로 ›</button></div>
 <div id="dashEval"></div>
+</div>
+<div class="card">
+<div class="dash-head"><h2>생기부 현황 <span class="muted" id="dashSgbYear" style="font-size:12px; font-weight:500"></span></h2><button class="btn ghost sm" onclick="goMode('sgb')">생기부로 ›</button></div>
+<div id="dashSgb"></div>
 </div>
 </div>
 </div>
@@ -1994,6 +2031,7 @@ else if (v==='lib') loadLib();
 else if (v==='sgb') loadSgb();
 else if (v==='sgbpast') loadSgbPast();
 else if (v==='settings') renderSettings();
+if (v !== 'sgb' && document.getElementById('sgbGradePop')) renderSgbGradePop(); // 다른 탭에선 성적 창 숨김
 }
 
 /* ============== 설정 ============== */
@@ -5840,6 +5878,7 @@ dashLoadWeek();
 dashLoadCalendar();
 dashLoadSchedule();
 dashLoadEval();
+dashLoadSgb();
 dashLoadMemos();
 }
 function dashMoveWeek(dir){
@@ -6370,6 +6409,51 @@ return '<button type="button" class="ev-prog ev-link" onclick="dashGoScore(' + i
 }).join('');
 } catch (e) { box.innerHTML = dashErr(e); }
 }
+/* ----- 생기부 현황 : 지금 학년도의 학교별 작성 완료 비율 (생기부 › 대상자 입력과 같은 학년도 단위) ----- */
+async function dashLoadSgb(){
+const box = document.getElementById('dashSgb');
+const y = settings.year;
+document.getElementById('dashSgbYear').textContent = y + '학년도';
+box.innerHTML = '<div class="skeleton"><span class="spinner"></span>불러오는 중...</div>';
+let rows;
+try {
+rows = await fetchAll(function(){ return sb.from('sgb_entries').select('school,class_name,number,name,area,content,status').eq('school_year', y).order('id'); });
+} catch (e) { box.innerHTML = /sgb_entries/.test(e.message) ? dashMsg('생기부 저장 공간이 아직 없습니다.') : dashErr(e); return; }
+if (!rows.length){
+box.innerHTML = dashMsg(y + '학년도 생기부 대상자가 아직 없습니다.<br><button class="btn sm" onclick="goMode(\'sgb\')">대상자 입력하기</button>');
+return;
+}
+const by = {};
+rows.forEach(function(e){
+const v = by[e.school] = by[e.school] || { school: e.school, n: 0, done: 0, empty: 0, over: 0, people: {} };
+v.n++;
+if (e.status === 'done') v.done++;
+if (!String(e.content || '').trim()) v.empty++;
+if (sgbBytes(e.content) > sgbArea(e.area).max) v.over++;
+v.people[e.class_name + '|' + e.number + '|' + e.name] = true;
+});
+dash.sgbSchools = Object.keys(by).sort().map(function(k){ return by[k]; });
+box.innerHTML = dash.sgbSchools.map(function(v, i){
+const pct = Math.round(v.done / v.n * 100);
+const tags = ['대상 ' + Object.keys(v.people).length + '명', '완료 ' + v.done + ' / ' + v.n + '건'];
+if (v.empty) tags.push('문안 없음 ' + v.empty);
+if (v.over) tags.push('<b style="color:#be123c">바이트 초과 ' + v.over + '</b>');
+return '<button type="button" class="ev-prog ev-link" onclick="dashGoSgb(' + i + ')" title="생기부 대상자 입력 화면으로">' +
+'<div class="t"><span>' + chip(v.school) + '<span class="go">입력 ›</span></span><b>' + pct + '%</b></div>' +
+'<div class="pbar"><i style="width:' + pct + '%"></i></div><div class="s">' + tags.join(' · ') + '</div></button>';
+}).join('');
+}
+// 학교 항목 → 그 학교의 생기부 대상자 입력 화면
+function dashGoSgb(i){
+const v = (dash.sgbSchools || [])[i];
+if (!v || !sgbLeave()) return;
+sgb.year = settings.year; sgb.school = v.school;
+try { localStorage.setItem('sgbSchool', v.school); } catch (e) {}
+sgb.selId = null; sgb.draft = null; sgb.dirty = false; sgb.panel = '';
+sgb.filter = { cls: '', area: '', q: '' }; sgb.list = [];
+state.modeView.sgb = 'sgb';
+goMode('sgb');
+}
 // 학교 항목 → 그 학교의 점수 입력 화면 (아직 입력할 칸이 가장 많은 과제를 먼저 선택)
 function dashGoScore(i){
 const sc = (dash.evalSchools || [])[i];
@@ -6404,6 +6488,9 @@ const SGB_AREAS = [
 const sgb = {
 year: 0, school: '', schools: [],
 list: [], roster: [],        // 지금 학년도 · 학교의 기록 / 학생 명단
+grades: { 1: {}, 2: {} },    // 학기별 수행평가 성적 { 학생id: {score, grade, partial} }
+gradeTasks: { 1: 0, 2: 0 },  // 학기별 성적에 들어간 평가 기준 수
+rosterSort: 'num',           // 명단에서 고르기 : 'num' 번호순 | 'score' 성적순
 selId: null, draft: null, dirty: false,
 panel: '',                   // '' | 'roster' | 'manual' | 'paste'
 filter: { cls: '', area: '', q: '' },
@@ -6483,13 +6570,121 @@ if (!sgb.school) return;
 const y = sgb.year, s = sgb.school;
 const res = await Promise.all([
 fetchAll(function(){ return sb.from('sgb_entries').select('*').eq('school_year', y).eq('school', s).order('id'); }),
-fetchAll(function(){ return sb.from('eval_students').select('id,class_name,number,name').eq('school_year', y).eq('school', s).order('id'); })
+fetchAll(function(){ return sb.from('eval_students').select('id,class_name,number,name').eq('school_year', y).eq('school', s).order('id'); }),
+sgbLoadGradeData(y, s)
 ]);
 sgb.list = res[0].sort(sgbSort);
 sgb.roster = res[1].sort(sgbSort);
+sgbCalcGrades(res[2]);
 const cur = sgbFind(sgb.selId);
 if (!cur){ sgb.selId = null; sgb.draft = null; sgb.dirty = false; }
 else if (!sgb.dirty) sgb.draft = Object.assign({}, cur);
+}
+/* 수행평가 성적 (수행평가 › 합계 · 성적과 같은 계산 : 100점 만점, 평정 A~E)
+   학기마다 그 학교의 평가 기준 · 점수로 계산하고, 생기부 기록은 반 · 번호 · 이름으로 명단 학생과 맞춤 */
+async function sgbLoadGradeData(y, school){
+try {
+const tasks = must(await sb.from('eval_tasks').select('*, eval_items(*, eval_item_levels(*))').eq('school_year', y).eq('school', school).order('id'));
+const itemIds = [];
+tasks.forEach(function(t){ (t.eval_items || []).forEach(function(i){ itemIds.push(i.id); }); });
+const scores = itemIds.length ? await fetchAll(function(){
+return sb.from('eval_scores').select('student_id,item_id,level_id').in('item_id', itemIds).order('id');
+}) : [];
+return { tasks: tasks, scores: scores };
+} catch (e) { return { tasks: [], scores: [] }; } // 성적은 보조 정보라 못 읽어도 생기부는 열림
+}
+function sgbCalcGrades(data){
+sgb.grades = { 1: {}, 2: {} }; sgb.gradeTasks = { 1: 0, 2: 0 };
+sgb.semTasks = { 1: [], 2: [] }; sgb.scoreRows = data.scores;
+[1, 2].forEach(function(sem){
+const tasks = data.tasks.filter(function(t){ return Number(t.semester) === sem; }).map(normTask);
+sgb.semTasks[sem] = tasks;
+if (!tasks.length) return;
+sgb.gradeTasks[sem] = evWeightInfo(tasks).used.length;
+evGradeRows(tasks, sgb.roster, data.scores).forEach(function(r){
+if (r.g.score != null) sgb.grades[sem][r.student.id] = { score: r.g.score, grade: r.g.grade, partial: r.g.partial };
+});
+});
+}
+// 생기부 기록(반 · 번호 · 이름) → 명단 학생
+function sgbStudentOf(e){
+for (let i = 0; i < sgb.roster.length; i++){
+const st = sgb.roster[i];
+if (st.class_name === e.class_name && st.number === e.number && st.name === e.name) return st;
+}
+return null;
+}
+// 그 학기 성적
+function sgbGradeOfEntry(e, sem){
+const st = sgbStudentOf(e);
+return st ? (sgb.grades[sem || e.semester][st.id] || null) : null;
+}
+
+/* 수행평가 성적 창 : 기재 문안을 쓰는 동안 오른쪽 아래에 떠 있는 창
+   과제마다 반영 비율 · 합계 · 환산 점수와 채점 요소별로 받은 단계를 보여줌 */
+function sgbPopAuto(){ try { return localStorage.getItem('sgbGradePop') !== '0'; } catch (e) { return true; } }
+function sgbPopSetAuto(on){ try { localStorage.setItem('sgbGradePop', on ? '1' : '0'); } catch (e) {} }
+function sgbOpenGrade(){
+if (!sgb.draft) return;
+sgb.popOpen = true; sgb.popSem = sgb.draft.semester || settings.semester || 1;
+renderSgbGradePop();
+}
+function sgbCloseGrade(){ sgb.popOpen = false; renderSgbGradePop(); }
+function sgbPopPickSem(sem){ sgb.popSem = sem; renderSgbGradePop(); }
+function renderSgbGradePop(){
+let el = document.getElementById('sgbGradePop');
+if (!el){
+el = document.createElement('div');
+el.id = 'sgbGradePop'; el.className = 'sgb-pop';
+el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', '수행평가 성적');
+document.body.appendChild(el);
+}
+const d = sgb.draft;
+if (!sgb.popOpen || !d || state.view !== 'sgb'){ el.style.display = 'none'; return; }
+el.style.display = '';
+const st = sgbStudentOf(d), sem = sgb.popSem || d.semester || 1;
+const head = '<div class="sgb-pop-head"><div><b>' + esc(d.name) + '</b> <span class="muted">' + esc((d.class_name || '') + (d.number ? ' ' + d.number + '번' : '')) +
+' · ' + esc(sgb.year) + '학년도 수행평가</span></div><button type="button" class="sgb-pop-x" title="닫기" onclick="sgbCloseGrade()">✕</button></div>';
+const semTabs = '<div class="pill-tabs memo" style="margin:0 0 8px">' + [1, 2].map(function(n){
+const g = st ? sgb.grades[n][st.id] : null;
+return '<button type="button" class="' + (n === sem ? 'active' : '') + '" onclick="sgbPopPickSem(' + n + ')">' + n + '학기' +
+(g ? '<small>' + evFmt1(g.score) + '</small>' : '') + '</button>';
+}).join('') + '</div>';
+const foot = '<label class="sgb-pop-auto"><input type="checkbox"' + (sgbPopAuto() ? ' checked' : '') + ' onchange="sgbPopSetAuto(this.checked)"/> 학생을 고르면 이 창을 자동으로 열기</label>';
+let body;
+const tasks = sgb.semTasks ? sgb.semTasks[sem] : [];
+if (!st){
+body = '<div class="sgb-pop-msg">수행평가 › 학생 명단에서 이 학생을 찾지 못했습니다.<br>반 · 번호 · 이름이 명단과 같아야 성적을 보여줄 수 있어요.</div>';
+} else if (!tasks || !tasks.length){
+body = '<div class="sgb-pop-msg">' + sem + '학기에 등록된 수행평가가 없습니다.</div>';
+} else {
+const lv = {}; // 이 학생이 받은 단계 : 요소id → 단계id
+sgb.scoreRows.forEach(function(r){ if (r.student_id === st.id) lv[r.item_id] = r.level_id; });
+const g = evGradeRows(tasks, [st], sgb.scoreRows)[0].g;
+body = '<div class="sgb-pop-total">' + (g.score == null ? '<span class="muted">아직 채점된 점수가 없습니다</span>' :
+'<span class="big">' + evFmt1(g.score) + '<small>/100</small></span><span class="sgb-score g' + g.grade + '">평정 ' + g.grade + (g.partial ? '*' : '') + '</span>' +
+(g.partial ? '<div class="hint">* 채점이 끝나지 않은 과제가 있어 지금까지의 점수로 낸 성적입니다.</div>' : '')) + '</div>' +
+tasks.map(function(t, k){
+const c = g.cells[k], w = evWeight(t), max = taskMax(t);
+return '<div class="sgb-pop-task"><div class="tt"><b>' + esc(t.title) + '</b><span>' +
+(w > 0 ? '반영 ' + evFmt(w) + '%' : '<span class="muted">성적 미반영</span>') + '</span></div>' +
+'<div class="ts">합계 <b>' + (c.total == null ? '-' : evFmt(c.total)) + '</b> / ' + evFmt(max) + '점' +
+(c.conv != null ? ' → 환산 <b>' + evFmt1(c.conv) + '</b>점' : '') + (c.partial ? ' <span class="badge warn">채점 중</span>' : '') + '</div>' +
+'<ul>' + t.items.map(function(i){
+let l = null;
+i.levels.forEach(function(x){ if (x.id === lv[i.id]) l = x; });
+return '<li><span class="in">' + esc(i.name || '채점 요소') + '</span>' +
+(l ? '<span class="ld">' + esc(l.description || '') + '</span><b>' + evFmt(l.score) + '/' + evFmt(i.max_score) + '</b>'
+   : '<span class="ld muted">미채점</span><b class="muted">-/' + evFmt(i.max_score) + '</b>') + '</li>';
+}).join('') + '</ul></div>';
+}).join('');
+}
+el.innerHTML = head + semTabs + '<div class="sgb-pop-body">' + body + '</div>' + foot;
+}
+function sgbScoreHtml(g, long){
+if (!g) return '';
+return '<span class="sgb-score g' + g.grade + '"' + (g.partial ? ' title="채점이 끝나지 않은 과제가 있어 지금까지의 점수로 낸 성적"' : '') + '>' +
+evFmt1(g.score) + (long ? '점' : '') + ' · ' + g.grade + (g.partial ? '*' : '') + '</span>';
 }
 function sgbFind(id){
 for (let i = 0; i < sgb.list.length; i++) if (sgb.list[i].id === id) return sgb.list[i];
@@ -6602,7 +6797,7 @@ return '<button type="button" class="sgb-item' + (e.id === sgb.selId ? ' active'
 '<b>' + esc(d.name) + (e.id === sgb.selId && sgb.dirty ? ' <span class="muted" style="font-weight:500;font-size:11px">· 고치는 중</span>' : '') + '</b>' +
 '<span class="st"><span class="badge' + (d.status === 'done' ? ' ok">완료' : ' warn">작성 중') + '</span>' +
 '<span class="sgb-bytes' + (b > max ? ' over' : '') + '">' + sgbNum(b) + 'B</span></span>' +
-'<span class="tag">' + esc(sgbTag(d)) + '</span></button>';
+'<span class="tag">' + esc(sgbTag(d)) + ' ' + sgbScoreHtml(sgbGradeOfEntry(d)) + '</span></button>';
 }).join('');
 }
 
@@ -6613,8 +6808,21 @@ const area = sgb.addArea || '세특';
 return '<div class="row" style="margin-bottom:8px">' +
 '<label class="field">영역<select id="sgbAddArea" onchange="sgb.addArea=this.value">' + sgbAreaOpts(area) + '</select></label>' +
 '<label class="field">과목 (교과 세특)<input type="text" id="sgbAddSubj" value="' + esc(sgb.addSubj || '') + '" placeholder="예: 정보" oninput="sgb.addSubj=this.value"/></label>' +
-'<label class="field">학기<select id="sgbAddSem"><option value="1"' + (settings.semester === 1 ? ' selected' : '') + '>1학기</option><option value="2"' + (settings.semester === 2 ? ' selected' : '') + '>2학기</option></select></label>' +
+'<label class="field">학기<select id="sgbAddSem" onchange="sgbAddSemChange(this.value)"><option value="1"' + (sgbAddSemNow() === 1 ? ' selected' : '') + '>1학기</option><option value="2"' + (sgbAddSemNow() === 2 ? ' selected' : '') + '>2학기</option></select></label>' +
 '</div>';
+}
+function sgbAddSemNow(){ return sgb.addSem || settings.semester || 1; }
+// 학기를 바꾸면 그 학기 성적으로 다시 그림 (고른 학생은 그대로)
+function sgbAddSemChange(v){
+sgb.addSem = Number(v) === 2 ? 2 : 1;
+if (sgb.panel === 'roster') sgbRerenderRoster();
+}
+function sgbRosterSort(v){ sgb.rosterSort = v; sgbRerenderRoster(); }
+function sgbRerenderRoster(){
+const keep = {};
+document.querySelectorAll('#sgbPanel .sgb-roster input:checked').forEach(function(b){ keep[b.value] = true; });
+renderSgbPanel();
+document.querySelectorAll('#sgbPanel .sgb-roster input').forEach(function(b){ if (keep[b.value] && !b.disabled) b.checked = true; });
 }
 // 이미 같은 영역 · 과목으로 등록된 학생인지
 function sgbHas(cls, num, name, area, subj){
@@ -6634,15 +6842,25 @@ box.innerHTML = '<div class="sgb-panel"><h3>명단에서 고르기</h3><div clas
 return;
 }
 const area = sgb.addArea || '세특', subj = (sgb.addSubj || '').trim();
+const sem = sgbAddSemNow(), grades = sgb.grades[sem] || {};
 const byCls = {};
 sgb.roster.forEach(function(s){ (byCls[s.class_name] = byCls[s.class_name] || []).push(s); });
+const bySort = sgb.rosterSort === 'score'
+? function(a, b){ const ga = grades[a.id], gb = grades[b.id]; return ((gb ? gb.score : -1) - (ga ? ga.score : -1)) || (a.number - b.number); }
+: function(a, b){ return a.number - b.number; };
+const gradeNote = sgb.gradeTasks[sem]
+? esc(sgb.year) + '학년도 ' + sem + '학기 수행평가 성적 (100점 만점 · 평정, 수행평가 › 합계 · 성적과 같음)' + (Object.keys(grades).length ? '' : ' · 아직 입력된 점수가 없습니다')
+: esc(sgb.year) + '학년도 ' + sem + '학기에는 성적에 반영되는 수행평가가 없어 성적을 표시하지 않습니다';
 box.innerHTML = '<div class="sgb-panel"><h3>명단에서 고르기</h3>' + sgbAddHead() +
+'<div class="sgb-roster-bar"><span class="muted">' + gradeNote + '</span>' +
+'<div class="pill-tabs memo" style="margin:0"><button type="button" class="' + (sgb.rosterSort === 'score' ? '' : 'active') + '" onclick="sgbRosterSort(\'num\')">번호순</button>' +
+'<button type="button" class="' + (sgb.rosterSort === 'score' ? 'active' : '') + '" onclick="sgbRosterSort(\'score\')">성적순</button></div></div>' +
 '<div class="sgb-roster">' + Object.keys(byCls).sort(byClassName).map(function(c){
 return '<div class="sgb-cls"><div class="sgb-cls-head">' + esc(c) + '반 <button type="button" onclick="sgbCheckCls(this)">모두</button></div>' +
-byCls[c].map(function(s){
+byCls[c].slice().sort(bySort).map(function(s){
 const has = sgbHas(s.class_name, s.number, s.name, area, subj);
 return '<label' + (has ? ' class="has"' : '') + '><input type="checkbox" value="' + s.id + '"' + (has ? ' disabled' : '') + '/>' +
-s.number + '. ' + esc(s.name) + (has ? '<small>추가됨</small>' : '') + '</label>';
+'<span class="nm">' + s.number + '. ' + esc(s.name) + '</span>' + sgbScoreHtml(grades[s.id]) + (has ? '<small>추가됨</small>' : '') + '</label>';
 }).join('') + '</div>';
 }).join('') + '</div>' +
 '<div class="flex"><button class="btn" onclick="sgbAddFromRoster()">고른 학생 추가</button>' + close + '</div>' +
@@ -6670,7 +6888,7 @@ function sgbAddOpts(){
 return {
 area: document.getElementById('sgbAddArea').value,
 subject: document.getElementById('sgbAddSubj').value.trim(),
-semester: Number(document.getElementById('sgbAddSem').value) === 2 ? 2 : 1
+semester: sgbAddSemNow()
 };
 }
 // 붙여넣은 글 → [{class_name, number, name, content}]
@@ -6747,6 +6965,7 @@ const e = sgbFind(id);
 sgb.selId = e ? id : null;
 sgb.draft = e ? Object.assign({}, e) : null;
 sgb.dirty = false;
+if (e && sgbPopAuto()){ sgb.popOpen = true; sgb.popSem = e.semester || settings.semester || 1; }
 renderSgbList();
 renderSgbEditor();
 }
@@ -6754,13 +6973,18 @@ function renderSgbEditor(){
 const box = document.getElementById('sgbEditor');
 if (!box) return;
 const d = sgb.draft;
+renderSgbGradePop();
 if (!d){
 box.innerHTML = '<div class="empty">왼쪽 목록에서 학생을 고르면 여기서 기재 문안을 씁니다.</div>';
 return;
 }
 const sem = function(n){ return '<option value="' + n + '"' + (d.semester === n ? ' selected' : '') + '>' + n + '학기</option>'; };
 box.innerHTML = '<div class="sgb-ed" onkeydown="sgbKey(event)">' +
-'<div class="sgb-ed-head"><b>' + esc(sgbWho(d)) + '</b><span class="muted" style="font-size:12px">' +
+'<div class="sgb-ed-head"><b>' + esc(sgbWho(d)) + '</b>' + (function(){
+const g = sgbGradeOfEntry(d);
+return (g ? '<span class="sgb-ed-grade">' + d.semester + '학기 수행평가 ' + sgbScoreHtml(g, true) + '</span>' : '') +
+'<button type="button" class="btn ghost sm" onclick="sgbOpenGrade()">수행평가 성적 보기</button>';
+})() + '<span class="muted" style="font-size:12px; margin-left:auto">' +
 (d.updated_at ? '마지막 저장 ' + esc(seoulDateTime(d.updated_at)) : '') + '</span></div>' +
 '<div class="row">' +
 '<label class="field">반<input type="text" value="' + esc(d.class_name) + '" oninput="sgbSet(\'class_name\', this.value)"/></label>' +
