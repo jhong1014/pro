@@ -6711,7 +6711,8 @@ function sgbPickYear(){
 const sel = document.getElementById('sgbYear');
 if (!sgbLeave()){ sel.value = sgb.year; return; }
 sgb.year = Number(sel.value);
-sgb.selId = null; sgb.draft = null; sgb.dirty = false; sgb.panel = '';
+sgb.selId = null; sgb.draft = null; sgb.dirty = false;
+sgbResetInputs();
 loadSgb();
 }
 function sgbPickSchool(){
@@ -6720,8 +6721,8 @@ if (!sgbLeave()){ sel.value = sgb.school; return; }
 const s = sel.value;
 sgb.school = s;
 try { localStorage.setItem('sgbSchool', s); } catch (e) {}
-sgb.selId = null; sgb.draft = null; sgb.dirty = false; sgb.panel = '';
-sgb.filter.cls = '';
+sgb.selId = null; sgb.draft = null; sgb.dirty = false;
+sgbResetInputs();
 loadSgb();
 }
 
@@ -6839,6 +6840,11 @@ return '<div class="row" style="margin-bottom:8px">' +
 }
 function sgbSemNow(){ return sgb.sem || settings.semester || 1; }
 function sgbAddSemNow(){ return sgbSemNow(); }
+// 학기 · 학년도 · 학교를 바꾸면 찾기 · 반 · 영역 필터와 대상자 추가 칸(과목 등)을 비움
+function sgbResetInputs(){
+sgb.filter = { cls: '', area: '', q: '' };
+sgb.panel = ''; sgb.addSubj = ''; sgb.addArea = '세특';
+}
 function sgbSemChange(v){
 const sel = document.getElementById('sgbSem');
 if (!sgbLeave()){ if (sel) sel.value = sgbSemNow(); return; }
@@ -6847,6 +6853,7 @@ const cur = sgbFind(sgb.selId);
 if (!cur || Number(cur.semester) !== sgb.sem){ sgb.selId = null; sgb.draft = null; }
 sgb.dirty = false;
 sgb.popSem = sgb.sem;
+sgbResetInputs();
 renderSgbBody();
 }
 // 학기를 바꾸면 그 학기 성적으로 다시 그림 (고른 학생은 그대로)
